@@ -1,0 +1,488 @@
+/*
+ * FRC — Interactions du site.
+ * Aucune injection de HTML, aucune évaluation de code, aucune ressource externe :
+ * tout le contenu dynamique passe par textContent / createElement.
+ */
+import { CONFIG, BRANCHES, MEMBERS, VEHICLE_CATEGORIES, VEHICLES } from './data.js';
+
+
+const doc = document.documentElement;
+doc.classList.add('js');
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+/** Crée un élément de façon sûre (texte uniquement, jamais de HTML). */
+function el(tag, opts = {}, children = []) {
+  const node = document.createElement(tag);
+  if (opts.className) node.className = opts.className;
+  if (opts.text != null) node.textContent = String(opts.text);
+  if (opts.attrs) {
+    for (const [k, v] of Object.entries(opts.attrs)) {
+      if (v === false || v == null) continue;
+      if (/^on/i.test(k) || k === 'style' || k === 'srcdoc') continue; // garde-fou
+      node.setAttribute(k, v === true ? '' : String(v));
+    }
+  }
+  for (const child of children) if (child) node.append(child);
+  return node;
+}
+
+const pad2 = (n) => String(n).padStart(2, '0');
+
+/* ------------------------------------------------------------------ */
+/* Révélations au défilement                                           */
+/* ------------------------------------------------------------------ */
+function initReveal() {
+  const items = $$('[data-reveal]');
+  if (!('IntersectionObserver' in window) || reduceMotion.matches) {
+    items.forEach((n) => n.classList.add('is-in'));
+    return;
+  }
+  // Ce qui est déjà visible au chargement s'affiche sans attendre.
+  const vh = window.innerHeight;
+  items.forEach((n) => {
+    if (n.getBoundingClientRect().top < vh * 0.95) n.classList.add('is-in', 'no-anim');
+  });
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.filter((n) => !n.classList.contains('is-in')).forEach((n) => io.observe(n));
+}
+
+/* ------------------------------------------------------------------ */
+/* En-tête : état, progression de lecture, chapitre courant            */
+/* ------------------------------------------------------------------ */
+function initHeader() {
+  const bar = $('.topbar');
+  const label = $('[data-current-chapter]');
+  const chapters = $$('[data-chapter]');
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const max = doc.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    bar.style.setProperty('--progress', p.toFixed(4));
+    bar.classList.toggle('is-scrolled', window.scrollY > 24);
+
+    let current = null;
+    const line = window.innerHeight * 0.35;
+    for (const c of chapters) if (c.getBoundingClientRect().top <= line) current = c;
+    const text = current ? current.dataset.chapter : 'Expediente';
+    if (label && label.textContent !== text) label.textContent = text;
+    $$('[data-nav-link]').forEach((a) => {
+      const on = current && a.getAttribute('href') === `#${current.id}`;
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+}
+
+/* ------------------------------------------------------------------ */
+/* Boîtes de dialogue (menu, fiches membres, visionneuse)             */
+/* ------------------------------------------------------------------ */
+function openDialog(dialog, opener) {
+  dialog._opener = opener || document.activeElement;
+  dialog.showModal();
+  doc.classList.add('has-dialog');
+}
+function wireDialog(dialog) {
+  dialog.addEventListener('close', () => {
+    doc.classList.remove('has-dialog');
+    const o = dialog._opener;
+    if (o && typeof o.focus === 'function') o.focus({ preventScroll: true });
+  });
+  // Clic sur le fond = fermer.
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  $$('[data-close]', dialog).forEach((b) => b.addEventListener('click', () => dialog.close()));
+}
+
+function initMenu() {
+  const dialog = $('#menu');
+  const btn = $('[data-open-menu]');
+  if (!dialog || !btn) return;
+  wireDialog(dialog);
+  btn.addEventListener('click', () => openDialog(dialog, btn));
+  $$('a[href^="#"]', dialog).forEach((a) => a.addEventListener('click', () => dialog.close()));
+}
+
+/* ------------------------------------------------------------------ */
+/* Diaporama d'ouverture                                               */
+/* ------------------------------------------------------------------ */
+function initHero() {
+  const root = $('[data-hero]');
+  if (!root) return;
+  const slides = $$('.hero__slide', root);
+  const dots = $$('[data-slide-to]', root);
+  const toggle = $('[data-hero-toggle]', root);
+  const status = $('[data-hero-status]', root);
+  let index = 0;
+  let timer = null;
+  let paused = reduceMotion.matches;
+
+  const show = (i) => {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      const on = n === index;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    dots.forEach((d, n) => d.setAttribute('aria-current', n === index ? 'true' : 'false'));
+    if (status) status.textContent = `Photo ${index + 1} sur ${slides.length}`;
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const start = () => { stop(); if (!paused) timer = setInterval(() => show(index + 1), 7000); };
+  const syncToggle = () => {
+    toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    toggle.setAttribute('aria-label', paused ? 'Relancer le diaporama' : 'Mettre le diaporama en pause');
+    root.classList.toggle('is-paused', paused);
+  };
+
+  dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.slideTo)); start(); }));
+  toggle.addEventListener('click', () => { paused = !paused; syncToggle(); start(); });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+  show(0); syncToggle(); start();
+}
+
+/* ------------------------------------------------------------------ */
+/* Onglets accessibles (motif ARIA tabs)                               */
+/* ------------------------------------------------------------------ */
+function initTabs(root) {
+  const tabs = $$('[role="tab"]', root);
+  const select = (tab, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+  const vertical = root.querySelector('[role="tablist"]')?.getAttribute('aria-orientation') === 'vertical';
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const next = vertical ? ['ArrowDown', 'ArrowRight'] : ['ArrowRight', 'ArrowDown'];
+      const prev = vertical ? ['ArrowUp', 'ArrowLeft'] : ['ArrowLeft', 'ArrowUp'];
+      let j = null;
+      if (next.includes(e.key)) j = (i + 1) % tabs.length;
+      else if (prev.includes(e.key)) j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j != null) { e.preventDefault(); select(tabs[j], true); }
+    });
+  });
+  const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+  if (initial) select(initial);
+}
+
+/* ------------------------------------------------------------------ */
+/* Double jeu : vue publique / vue FRC                                 */
+/* ------------------------------------------------------------------ */
+function initDoubleView() {
+  $$('[data-double]').forEach((root) => {
+    const btn = $('[data-double-toggle]', root);
+    const pub = $('[data-view="public"]', root);
+    const frc = $('[data-view="frc"]', root);
+    const set = (on) => {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      root.classList.toggle('is-frc', on);
+      pub.hidden = on;
+      frc.hidden = !on;
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-pressed') !== 'true'));
+    set(false);
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Lexique                                                             */
+/* ------------------------------------------------------------------ */
+function initLexicon() {
+  $$('[data-term]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Frise chronologique : remplissage au défilement                     */
+/* ------------------------------------------------------------------ */
+function initTimeline() {
+  const tl = $('[data-timeline]');
+  if (!tl) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = tl.getBoundingClientRect();
+    const mid = window.innerHeight * 0.6;
+    const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+    tl.style.setProperty('--tl', p.toFixed(4));
+    $$('.tl__item', tl).forEach((it) => {
+      it.classList.toggle('is-lit', it.getBoundingClientRect().top < mid);
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+}
+
+/* ------------------------------------------------------------------ */
+/* Compteurs                                                           */
+/* ------------------------------------------------------------------ */
+function initCounters() {
+  const items = $$('[data-count]');
+  const run = (n) => {
+    const target = Number(n.dataset.count);
+    if (reduceMotion.matches) { n.textContent = String(target); return; }
+    const t0 = performance.now();
+    const dur = 1400;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      n.textContent = String(Math.round(target * eased));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!('IntersectionObserver' in window)) { items.forEach(run); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  items.forEach((n) => io.observe(n));
+}
+
+/* ------------------------------------------------------------------ */
+/* Filtres (scènes RP)                                                 */
+/* ------------------------------------------------------------------ */
+function initSceneFilters() {
+  const root = $('[data-scenes]');
+  if (!root) return;
+  const buttons = $$('[data-filter]', root);
+  const cards = $$('[data-tags]', root);
+  const live = $('[data-scenes-count]', root);
+  const apply = (f) => {
+    let n = 0;
+    cards.forEach((c) => {
+      const show = f === 'all' || c.dataset.tags.split(' ').includes(f);
+      c.hidden = !show;
+      if (show) n += 1;
+    });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filter === f ? 'true' : 'false'));
+    if (live) live.textContent = `${n} scène${n > 1 ? 's' : ''} affichée${n > 1 ? 's' : ''}`;
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
+  apply('all');
+}
+
+/* ------------------------------------------------------------------ */
+/* Membres                                                             */
+/* ------------------------------------------------------------------ */
+function initMembers() {
+  const grid = $('[data-members]');
+  if (!grid) return;
+  const dialog = $('#member');
+  wireDialog(dialog);
+  const filters = $$('[data-member-filter]');
+  const count = $('[data-members-count]');
+  const live = $('[data-members-live]');
+
+  const slots = MEMBERS.slice(0, CONFIG.memberSlots);
+  while (slots.length < CONFIG.memberSlots) slots.push({ name: '', rank: '', role: '', branch: '', bio: '' });
+  const filled = slots.filter((m) => m.name.trim()).length;
+  if (count) count.textContent = `${filled} / ${slots.length}`;
+
+  const cards = slots.map((m, i) => {
+    const num = pad2(i + 1);
+    const isEmpty = !m.name.trim();
+    const branch = BRANCHES[m.branch] || '';
+    const btn = el('button', {
+      className: `member${isEmpty ? ' member--empty' : ''}`,
+      attrs: { type: 'button', 'data-branch': m.branch || 'none', 'aria-haspopup': 'dialog' },
+    }, [
+      el('span', { className: 'member__num', text: `N.º ${num}` }),
+      el('span', { className: 'member__name', text: isEmpty ? 'Emplacement libre' : m.name }),
+      el('span', { className: 'member__rank', text: isEmpty ? 'À attribuer' : [m.rank, branch].filter(Boolean).join(' · ') }),
+      el('span', { className: 'member__seal', attrs: { 'aria-hidden': 'true' }, text: isEmpty ? '' : 'FRC' }),
+    ]);
+    btn.addEventListener('click', () => {
+      $('[data-m-num]', dialog).textContent = `Expediente N.º ${num}`;
+      $('[data-m-name]', dialog).textContent = isEmpty ? 'Emplacement libre' : m.name;
+      $('[data-m-rank]', dialog).textContent = isEmpty ? 'À attribuer' : [m.rank, m.role].filter(Boolean).join(' — ');
+      $('[data-m-branch]', dialog).textContent = branch || 'Non attribuée';
+      $('[data-m-bio]', dialog).textContent = isEmpty
+        ? 'Ce dossier sera complété avec le personnage, son rang et son histoire.'
+        : (m.bio || '—');
+      dialog.classList.toggle('is-empty', isEmpty);
+      openDialog(dialog, btn);
+    });
+    grid.append(el('li', {}, [btn]));
+    return btn;
+  });
+
+  const apply = (f) => {
+    let n = 0;
+    cards.forEach((c) => {
+      const show = f === 'all' || c.dataset.branch === f;
+      c.parentElement.hidden = !show;
+      if (show) n += 1;
+    });
+    filters.forEach((b) => b.setAttribute('aria-pressed', b.dataset.memberFilter === f ? 'true' : 'false'));
+    if (live) live.textContent = `${n} dossier${n > 1 ? 's' : ''} affiché${n > 1 ? 's' : ''}`;
+  };
+  filters.forEach((b) => b.addEventListener('click', () => apply(b.dataset.memberFilter)));
+  apply('all');
+}
+
+/* ------------------------------------------------------------------ */
+/* Véhicules                                                           */
+/* ------------------------------------------------------------------ */
+function initVehicles() {
+  const root = $('[data-vehicles]');
+  if (!root) return;
+  const list = el('div', { className: 'vtabs__list', attrs: { role: 'tablist', 'aria-label': 'Catégories de véhicules' } });
+  const panels = el('div', { className: 'vtabs__panels' });
+
+  VEHICLE_CATEGORIES.forEach((cat, i) => {
+    const items = VEHICLES.filter((v) => v.category === cat.id);
+    const tabId = `vtab-${cat.id}`;
+    const panelId = `vpanel-${cat.id}`;
+    list.append(el('button', {
+      className: 'vtabs__tab',
+      attrs: { role: 'tab', id: tabId, 'aria-controls': panelId, 'aria-selected': i === 0 ? 'true' : 'false', type: 'button' },
+    }, [
+      el('span', { className: 'vtabs__label', text: cat.label }),
+      el('span', { className: 'vtabs__count', text: pad2(items.length) }),
+    ]));
+    const ul = el('ul', { className: 'vgrid' });
+    items.forEach((v, j) => {
+      const isEmpty = !v.model.trim();
+      ul.append(el('li', { className: `vcard${isEmpty ? ' vcard--empty' : ''}` }, [
+        el('span', { className: 'vcard__num', text: `${cat.label.slice(0, 3).toUpperCase()}-${pad2(j + 1)}` }),
+        el('span', { className: 'vcard__model', text: isEmpty ? 'Modèle à compléter' : v.model }),
+        el('span', { className: 'vcard__usage', text: isEmpty ? 'Usage à compléter' : v.usage }),
+      ]));
+    });
+    panels.append(el('div', {
+      className: 'vtabs__panel',
+      attrs: { role: 'tabpanel', id: panelId, 'aria-labelledby': tabId, tabindex: '0' },
+    }, [ul]));
+  });
+  root.append(list, panels);
+  initTabs(root);
+}
+
+/* ------------------------------------------------------------------ */
+/* Archives : visionneuse                                              */
+/* ------------------------------------------------------------------ */
+function initGallery() {
+  const items = $$('[data-full]');
+  const dialog = $('#lightbox');
+  if (!items.length || !dialog) return;
+  wireDialog(dialog);
+  const img = $('[data-lb-img]', dialog);
+  const cap = $('[data-lb-cap]', dialog);
+  const num = $('[data-lb-num]', dialog);
+  let index = 0;
+
+  const show = (i) => {
+    index = (i + items.length) % items.length;
+    const it = items[index];
+    const thumb = $('img', it);
+    img.src = it.dataset.full;
+    img.width = Number(it.dataset.w);
+    img.height = Number(it.dataset.h);
+    img.alt = thumb ? thumb.alt : '';
+    cap.textContent = it.dataset.caption || '';
+    num.textContent = `${pad2(index + 1)} / ${pad2(items.length)}`;
+  };
+  items.forEach((it, i) => it.addEventListener('click', () => { show(i); openDialog(dialog, it); }));
+  $('[data-lb-prev]', dialog).addEventListener('click', () => show(index - 1));
+  $('[data-lb-next]', dialog).addEventListener('click', () => show(index + 1));
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Compte à rebours jusqu'à la réponse                                 */
+/* ------------------------------------------------------------------ */
+function initCountdown() {
+  const out = $('[data-countdown]');
+  if (!out) return;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(CONFIG.responseDate);
+  if (!m) return;
+  const target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((target - today) / 86400000);
+  const label = $('[data-countdown-label]');
+  if (days > 1) { out.textContent = String(days); label.textContent = 'jours avant la réponse du staff'; }
+  else if (days === 1) { out.textContent = '1'; label.textContent = 'jour avant la réponse du staff'; }
+  else if (days === 0) { out.textContent = 'J'; label.textContent = 'Jour de la réponse du staff'; }
+  else { out.textContent = '✓'; label.textContent = 'Les réponses du staff sont tombées'; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Parallaxe légère                                                    */
+/* ------------------------------------------------------------------ */
+function initParallax() {
+  if (reduceMotion.matches) return;
+  const items = $$('[data-parallax]');
+  if (!items.length) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    items.forEach((n) => {
+      const r = n.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const k = (r.top + r.height / 2 - vh / 2) / (vh + r.height);
+      n.style.setProperty('--py', `${(k * -8).toFixed(3)}%`);
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+}
+
+/* ------------------------------------------------------------------ */
+function boot() {
+  initReveal();
+  initHeader();
+  initMenu();
+  initHero();
+  $$('[data-tabs]').forEach(initTabs);
+  initDoubleView();
+  initLexicon();
+  initTimeline();
+  initCounters();
+  initSceneFilters();
+  initMembers();
+  initVehicles();
+  initGallery();
+  initCountdown();
+  initParallax();
+  const year = $('[data-year]');
+  if (year) year.textContent = String(new Date().getFullYear());
+}
+
+boot();

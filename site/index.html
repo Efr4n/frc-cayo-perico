@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0a08">
+<title>FRC — Fuerza Revolucionaria Cubana · Dossier Cayo Perico</title>
+<meta name="description" content="Dossier de candidature de la Fuerza Revolucionaria Cubana pour la reprise de Cayo Perico sur le serveur FiveM RedSide.">
+<meta property="og:title" content="FRC — Fuerza Revolucionaria Cubana">
+<meta property="og:description" content="Dossier de candidature · Cayo Perico · RedSide">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.6l-6.4 3.9 1.7-7.3L1.7 9.3l7.4-.6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+</svg>
+
+<a class="skip" href="#frc">Aller au contenu</a>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="FRC — retour en haut">
+    <span class="brand__mark" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+    <span class="brand__name">FRC</span>
+  </a>
+  <p class="topbar__chapter"><span class="mono">Capítulo</span> <span data-current-chapter>Expediente</span></p>
+  <button class="menu-btn" type="button" data-open-menu aria-haspopup="dialog" aria-controls="menu">
+    <span class="menu-btn__label">Sommaire</span>
+    <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <span class="topbar__progress" aria-hidden="true"></span>
+</header>
+
+<dialog id="menu" class="menu" aria-label="Sommaire du dossier">
+  <div class="menu__inner">
+    <div class="menu__head">
+      <p class="mono">Expediente FRC · Cayo Perico</p>
+      <button class="icon-btn" type="button" data-close aria-label="Fermer le sommaire"><span aria-hidden="true">✕</span></button>
+    </div>
+    <nav aria-label="Chapitres">
+      <ol class="menu__list">
+        <li><a data-nav-link href="#frc"><span class="menu__n">I</span>Le FRC</a></li>
+        <li><a data-nav-link href="#origines"><span class="menu__n">II</span>Origines</a></li>
+        <li><a data-nav-link href="#identite"><span class="menu__n">III</span>Identité</a></li>
+        <li><a data-nav-link href="#structure"><span class="menu__n">IV</span>Structure</a></li>
+        <li><a data-nav-link href="#vision"><span class="menu__n">V</span>Vision</a></li>
+        <li><a data-nav-link href="#gobierno"><span class="menu__n">VI</span>Gobierno</a></li>
+        <li><a data-nav-link href="#guardia"><span class="menu__n">VII</span>Guardia</a></li>
+        <li><a data-nav-link href="#operaciones"><span class="menu__n">VIII</span>Operaciones</a></li>
+        <li><a data-nav-link href="#escenas"><span class="menu__n">IX</span>Scènes RP</a></li>
+        <li><a data-nav-link href="#direccion"><span class="menu__n">X</span>Direction</a></li>
+        <li><a data-nav-link href="#miembros"><span class="menu__n">XI</span>Membres</a></li>
+        <li><a data-nav-link href="#vehiculos"><span class="menu__n">XII</span>Véhicules</a></li>
+        <li><a data-nav-link href="#archivos"><span class="menu__n">XIII</span>Archives</a></li>
+      </ol>
+    </nav>
+  </div>
+</dialog>
+
+<main id="top">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" data-hero aria-roledescription="diaporama" aria-label="Fuerza Revolucionaria Cubana">
+  <div class="hero__slides">
+    <div class="hero__slide is-active"><picture><source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/img/hero-convoi-p-579.webp 579w" sizes="100vw"><img class="kb kb--a" src="assets/img/hero-convoi-768.webp" srcset="assets/img/hero-convoi-1828.webp 1828w, assets/img/hero-convoi-1280.webp 1280w, assets/img/hero-convoi-768.webp 768w" sizes="100vw" width="1828" height="1028" alt="Le camp du FRC sur Cayo Perico : convoi de 4x4, moto et hélicoptère posé sur le toit" decoding="async" loading="eager" fetchpriority="high"></picture></div>
+    <div class="hero__slide"><picture><source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/img/hero-ligne2-p-550.webp 550w" sizes="100vw"><img class="kb kb--b" src="assets/img/hero-ligne2-768.webp" srcset="assets/img/hero-ligne2-1739.webp 1739w, assets/img/hero-ligne2-1280.webp 1280w, assets/img/hero-ligne2-768.webp 768w" sizes="100vw" width="1739" height="978" alt="Une vingtaine de membres armés et masqués alignés contre un hangar rouge" decoding="async" loading="lazy"></picture></div>
+    <div class="hero__slide"><picture><source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/img/hero-abri-p-577.webp 577w" sizes="100vw"><img class="kb kb--c" src="assets/img/hero-abri-768.webp" srcset="assets/img/hero-abri-1824.webp 1824w, assets/img/hero-abri-1280.webp 1280w, assets/img/hero-abri-768.webp 768w" sizes="100vw" width="1824" height="1026" alt="Quatre membres en treillis devant l’atelier, sous la tôle, au coucher du soleil" decoding="async" loading="lazy"></picture></div>
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__inner wrap">
+    <p class="hero__kicker mono" data-reveal>Dossier de candidature <span class="sep">/</span> Cayo Perico <span class="sep">/</span> RedSide</p>
+    <h1 class="hero__title" data-reveal>
+      <span class="l1">Fuerza</span>
+      <span class="l2">Revolucionaria</span>
+      <span class="l3">Cubana<svg class="hero__star" aria-hidden="true"><use href="#i-star"/></svg></span>
+    </h1>
+    <div class="hero__foot" data-reveal>
+      <p class="hero__motto"><span lang="es">« La isla no se posee. Se gobierna, se defiende, se vive. »</span><span class="hero__tr">L’île ne se possède pas. Elle se gouverne, se défend, se vit.</span></p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#frc">Ouvrir le dossier <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#miembros">Les 25 membres</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="stamp" aria-hidden="true"><span>Confidencial</span><small>Exp. CP-2712</small></p>
+
+  <div class="hero__controls">
+    <p class="visually-hidden" aria-live="polite" data-hero-status></p>
+    <button type="button" class="hero__dot" data-slide-to="0" aria-label="Photo 1 : le camp"><span>01</span></button>
+    <button type="button" class="hero__dot" data-slide-to="1" aria-label="Photo 2 : la ligne"><span>02</span></button>
+    <button type="button" class="hero__dot" data-slide-to="2" aria-label="Photo 3 : l’atelier"><span>03</span></button>
+    <button type="button" class="hero__pause" data-hero-toggle aria-pressed="false" aria-label="Mettre le diaporama en pause"><i aria-hidden="true"></i></button>
+  </div>
+  <a class="hero__scroll" href="#frc" aria-label="Descendre au chapitre I"><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</section>
+
+<!-- ============================ CHIFFRES ============================ -->
+<section class="stats" aria-label="Le FRC en chiffres">
+  <ul class="stats__list wrap">
+    <li data-reveal><strong data-count="25">25</strong><span>membres engagés</span></li>
+    <li data-reveal><strong data-count="2">2</strong><span>projets Cayo déjà dirigés par le Jefe</span></li>
+    <li data-reveal><strong data-count="6">6</strong><span>mois sur l’île début 2026</span></li>
+    <li data-reveal><strong data-count="2">2</strong><span>institutions légales : Gobierno &amp; Guardia</span></li>
+  </ul>
+</section>
+
+<!-- ============================ I. LE FRC ============================ -->
+<section class="chapter manifest" id="frc" data-chapter="I — Le FRC">
+  <div class="wrap manifest__grid">
+    <figure class="frame manifest__fig" data-reveal>
+      <picture><img src="assets/img/manifeste-560.webp" srcset="assets/img/manifeste-783.webp 783w, assets/img/manifeste-560.webp 560w" sizes="(min-width: 960px) 38vw, 100vw" width="783" height="978" alt="Un membre en casquette au premier plan, la ligne armée du FRC derrière lui" decoding="async" loading="lazy"></picture>
+      <figcaption class="mono">Exp. 001 — La Fuerza au complet, Cayo Perico 2026</figcaption>
+    </figure>
+    <div class="manifest__text">
+      <header class="chead" data-reveal>
+        <span class="chead__n" aria-hidden="true">I</span>
+        <p class="kicker">Capítulo I · Le FRC</p>
+        <h2 class="display">Pas une île à posséder. <em>Un RP à faire vivre.</em></h2>
+      </header>
+      <div class="prose" data-reveal>
+        <p class="lead">La <strong>Fuerza Revolucionaria Cubana</strong> est un cartel cubain structuré : une hiérarchie claire, une identité forte, une histoire commune.</p>
+        <p>Nous candidatons pour reprendre Cayo Perico avec un projet complet : une façade légale crédible, une organisation criminelle solide et surtout du <strong>RP pur et dur</strong>, pensé pour durer et pour impliquer toute la ville.</p>
+        <p>Nous connaissons l’île. Notre précédent projet y a tenu environ six mois début 2026. Nous revenons avec plus de structure, plus d’ambition et une vraie vision long terme.</p>
+      </div>
+      <ol class="pillars" data-reveal>
+        <li><span class="pillars__n">01</span><div><h3>Un légal poussé</h3><p>Le Gouvernement et la Guardia de Cayo Perico : deux institutions jouées au quotidien, pas des étiquettes.</p></div></li>
+        <li><span class="pillars__n">02</span><div><h3>Un illégal poussé</h3><p>Production, logistique, sécurité, renseignement : une organisation qui crée des scènes à chaque opération.</p></div></li>
+        <li><span class="pillars__n">03</span><div><h3>Du RP pour toute la ville</h3><p>Visas, contrôles, négociations, événements : l’île devient un lieu où les autres joueurs viennent vivre des histoires.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ II. ORIGINES ============================ -->
+<section class="chapter lore" id="origines" data-chapter="II — Origines">
+  <div class="lore__bg" aria-hidden="true"><picture><img class="parallax" src="assets/img/lore-768.webp" srcset="assets/img/lore-1817.webp 1817w, assets/img/lore-1280.webp 1280w, assets/img/lore-768.webp 768w" sizes="100vw" width="1817" height="1022" alt="" decoding="async" loading="lazy" data-parallax></picture></div>
+  <div class="wrap lore__grid">
+    <header class="chead chead--sticky" data-reveal>
+      <span class="chead__n" aria-hidden="true">II</span>
+      <p class="kicker">Capítulo II · Origines</p>
+      <h2 class="display"><span lang="es">Una revolución en el exilio</span></h2>
+      <p class="chead__sub">Une famille cubaine, chassée de chez elle, qui reconstruit son territoire de l’autre côté de la mer.</p>
+    </header>
+    <ol class="tl" data-timeline>
+      <li class="tl__item" data-reveal>
+        <p class="tl__when mono">Acte I</p>
+        <h3 lang="es">La Habana</h3>
+        <p>Le FRC naît dans les quartiers populaires de La Havane : une famille de survivants, soudée par la débrouille, la loyauté et une méfiance absolue envers le pouvoir en place.</p>
+      </li>
+      <li class="tl__item" data-reveal>
+        <p class="tl__when mono">Acte II</p>
+        <h3 lang="es">El exilio</h3>
+        <p>Traqués, ses membres quittent Cuba par la mer. Ils emportent peu de choses : un nom, des contacts, et la promesse de reconstruire ailleurs ce qu’on leur a pris.</p>
+      </li>
+      <li class="tl__item" data-reveal>
+        <p class="tl__when mono">Acte III · 2026</p>
+        <h3 lang="es">La primera isla</h3>
+        <p>Une première implantation sur Cayo Perico prouve que le modèle fonctionne : une communauté, une économie, une force armée. Six mois plus tard, il faut partir. La Fuerza en tire ses leçons.</p>
+      </li>
+      <li class="tl__item" data-reveal>
+        <p class="tl__when mono">Acte IV · Aujourd’hui</p>
+        <h3 lang="es">El regreso</h3>
+        <p>Le FRC revient, mieux organisé, avec une ambition claire : faire de Cayo Perico un territoire cubain, gouverné, défendu et vivant.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ III. IDENTITÉ ============================ -->
+<section class="chapter identity" id="identite" data-chapter="III — Identité">
+  <div class="wrap identity__grid">
+    <div class="identity__text">
+      <header class="chead" data-reveal>
+        <span class="chead__n" aria-hidden="true">III</span>
+        <p class="kicker">Capítulo III · Identité</p>
+        <h2 class="display">Cubains, <em>tout le temps.</em></h2>
+      </header>
+      <ul class="traits">
+        <li class="trait" data-reveal>
+          <h3><span class="trait__k mono">01</span>L’accent</h3>
+          <p>Tous les membres jouent avec un accent cubain, en permanence. Les mots espagnols et l’argot de l’île font partie du quotidien.</p>
+        </li>
+        <li class="trait" data-reveal>
+          <h3><span class="trait__k mono">02</span>Le background</h3>
+          <p>Chaque personnage a une origine cubaine et une raison d’avoir rejoint la Fuerza. Les histoires sont libres, mais se rattachent au récit commun du groupe.</p>
+        </li>
+        <li class="trait" data-reveal>
+          <h3><span class="trait__k mono">03</span>Le code</h3>
+          <p><span lang="es"><em>Familia primero.</em></span> Loyauté absolue, discrétion, respect de la hiérarchie. Les conflits internes se règlent en RP, jamais hors jeu.</p>
+        </li>
+        <li class="trait" data-reveal>
+          <h3><span class="trait__k mono">04</span>Le style</h3>
+          <p>Chemises à fleurs, treillis, chaînes en or et gilets tactiques : un look qu’on reconnaît de loin, entre La Havane et la jungle.</p>
+        </li>
+      </ul>
+      <div class="lexicon" data-reveal>
+        <p class="kicker">Lexique de la Fuerza <span class="lexicon__hint">— touchez un mot</span></p>
+        <ul class="lexicon__list">
+          <li><button type="button" data-term aria-expanded="false"><span lang="es">Asere</span><span class="lexicon__tr">ami, frère</span></button></li>
+          <li><button type="button" data-term aria-expanded="false"><span lang="es">¿Qué bolá?</span><span class="lexicon__tr">ça dit quoi ?</span></button></li>
+          <li><button type="button" data-term aria-expanded="false"><span lang="es">Compay</span><span class="lexicon__tr">compagnon</span></button></li>
+          <li><button type="button" data-term aria-expanded="false"><span lang="es">El Jefe</span><span class="lexicon__tr">le chef</span></button></li>
+          <li><button type="button" data-term aria-expanded="false"><span lang="es">La Isla</span><span class="lexicon__tr">Cayo Perico</span></button></li>
+          <li><button type="button" data-term aria-expanded="false"><span lang="es">Mi hermano</span><span class="lexicon__tr">mon frère</span></button></li>
+          <li><button type="button" data-term aria-expanded="false"><span lang="es">Chivato</span><span class="lexicon__tr">balance, traître</span></button></li>
+          <li><button type="button" data-term aria-expanded="false"><span lang="es">La Fuerza</span><span class="lexicon__tr">le FRC</span></button></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="frame identity__fig" data-reveal>
+      <picture><img src="assets/img/identite-560.webp" srcset="assets/img/identite-819.webp 819w, assets/img/identite-560.webp 560w" sizes="(min-width: 960px) 36vw, 100vw" width="819" height="1024" alt="Un membre tatoué, cigarette aux lèvres, gilet tactique et chaînes, assis près de sa moto" decoding="async" loading="lazy"></picture>
+      <figcaption class="mono">Exp. 014 — Sous la tôle de l’atelier</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ IV. STRUCTURE ============================ -->
+<section class="chapter structure" id="structure" data-chapter="IV — Structure">
+  <div class="wrap">
+    <header class="chead chead--center" data-reveal>
+      <span class="chead__n" aria-hidden="true">IV</span>
+      <p class="kicker">Capítulo IV · Structure</p>
+      <h2 class="display">Une hiérarchie <em>claire.</em></h2>
+      <p class="chead__sub">Chaque membre sait à qui il répond. Sélectionnez un rang pour voir son rôle.</p>
+    </header>
+    <div class="org" data-tabs>
+      <div class="org__chart" role="tablist" aria-label="Rangs du FRC" aria-orientation="vertical">
+        <div class="org__row"><button class="org__node org__node--jefe" role="tab" id="t-jefe" aria-controls="p-jefe" aria-selected="true" type="button"><span class="mono">Rang 1</span>El Jefe</button></div>
+        <div class="org__row"><button class="org__node" role="tab" id="t-segundo" aria-controls="p-segundo" aria-selected="false" type="button"><span class="mono">Rang 2</span>El Segundo</button></div>
+        <div class="org__row org__row--3">
+          <button class="org__node" role="tab" id="t-cap-gob" aria-controls="p-cap-gob" aria-selected="false" type="button"><span class="mono">Rang 3</span>Capitán · Gobierno</button>
+          <button class="org__node" role="tab" id="t-cap-gua" aria-controls="p-cap-gua" aria-selected="false" type="button"><span class="mono">Rang 3</span>Capitán · Guardia</button>
+          <button class="org__node" role="tab" id="t-cap-ope" aria-controls="p-cap-ope" aria-selected="false" type="button"><span class="mono">Rang 3</span>Capitán · Operaciones</button>
+        </div>
+        <div class="org__row"><button class="org__node" role="tab" id="t-tenientes" aria-controls="p-tenientes" aria-selected="false" type="button"><span class="mono">Rang 4</span>Tenientes</button></div>
+        <div class="org__row org__row--2">
+          <button class="org__node" role="tab" id="t-soldados" aria-controls="p-soldados" aria-selected="false" type="button"><span class="mono">Rang 5</span>Soldados</button>
+          <button class="org__node" role="tab" id="t-novatos" aria-controls="p-novatos" aria-selected="false" type="button"><span class="mono">Rang 6</span>Novatos</button>
+        </div>
+      </div>
+      <div class="org__panels">
+        <article class="org__panel" role="tabpanel" id="p-jefe" aria-labelledby="t-jefe" tabindex="0">
+          <p class="kicker">Rang 1 · Direction</p><h3>El Jefe</h3>
+          <p>Le chef de la Fuerza. Il fixe la vision, tranche les décisions majeures, mène la diplomatie avec les autres organisations et reste l’interlocuteur du staff.</p>
+          <p class="org__who"><span class="mono">Occupé par</span> Efran</p>
+        </article>
+        <article class="org__panel" role="tabpanel" id="p-segundo" aria-labelledby="t-segundo" tabindex="0" hidden>
+          <p class="kicker">Rang 2 · Direction</p><h3>El Segundo</h3>
+          <p>Le bras droit du Jefe. Il fait tourner l’organisation au quotidien, encadre les capitaines et remplace le Jefe en son absence.</p>
+          <p class="org__who"><span class="mono">Occupé par</span> Smok</p>
+        </article>
+        <article class="org__panel" role="tabpanel" id="p-cap-gob" aria-labelledby="t-cap-gob" tabindex="0" hidden>
+          <p class="kicker">Rang 3 · Branche légale</p><h3>Capitán del Gobierno</h3>
+          <p>Responsable de la façade politique : administration de l’île, visas, relations avec la ville, événements officiels. Il fait du Gouvernement un vrai lieu de RP.</p>
+        </article>
+        <article class="org__panel" role="tabpanel" id="p-cap-gua" aria-labelledby="t-cap-gua" tabindex="0" hidden>
+          <p class="kicker">Rang 3 · Branche armée</p><h3>Capitán de la Guardia</h3>
+          <p>Commande la Guardia : sécurité du territoire, contrôles aux points d’entrée, patrouilles, entraînements et réponse armée dans le respect des règles du serveur.</p>
+        </article>
+        <article class="org__panel" role="tabpanel" id="p-cap-ope" aria-labelledby="t-cap-ope" tabindex="0" hidden>
+          <p class="kicker">Rang 3 · Branche illégale</p><h3>Capitán de Operaciones</h3>
+          <p>Pilote la face cachée : production, logistique, contrats avec la ville et renseignement. Il s’assure que chaque opération génère des scènes.</p>
+        </article>
+        <article class="org__panel" role="tabpanel" id="p-tenientes" aria-labelledby="t-tenientes" tabindex="0" hidden>
+          <p class="kicker">Rang 4 · Encadrement</p><h3>Tenientes</h3>
+          <p>Les cadres de terrain. Ils mènent les équipes, organisent les convois et les patrouilles et forment les nouveaux.</p>
+        </article>
+        <article class="org__panel" role="tabpanel" id="p-soldados" aria-labelledby="t-soldados" tabindex="0" hidden>
+          <p class="kicker">Rang 5 · Membres</p><h3>Soldados</h3>
+          <p>Le cœur de la Fuerza. Ils font vivre l’île au quotidien, dans la branche qui leur est confiée.</p>
+        </article>
+        <article class="org__panel" role="tabpanel" id="p-novatos" aria-labelledby="t-novatos" tabindex="0" hidden>
+          <p class="kicker">Rang 6 · Recrues</p><h3>Novatos</h3>
+          <p>Les recrues à l’essai. Elles apprennent l’accent, le lore et le code avant d’être intégrées. Le recrutement se joue en RP.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ V. VISION ============================ -->
+<section class="chapter vision" id="vision" data-chapter="V — Vision">
+  <div class="banner" data-reveal>
+    <picture><img class="parallax" src="assets/img/vision-768.webp" srcset="assets/img/vision-1918.webp 1918w, assets/img/vision-1280.webp 1280w, assets/img/vision-768.webp 768w" sizes="100vw" width="1918" height="822" alt="Vue aérienne de sept 4x4 du FRC garés entre les rangs d’une plantation" decoding="async" loading="lazy" data-parallax></picture>
+    <div class="banner__text wrap">
+      <span class="chead__n" aria-hidden="true">V</span>
+      <p class="kicker">Capítulo V · Vision long terme</p>
+      <h2 class="display">Trois phases. <em>Un seul cap.</em></h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="phases" data-tabs>
+      <div class="phases__tabs" role="tablist" aria-label="Phases du projet">
+        <button role="tab" id="t-ph1" aria-controls="p-ph1" aria-selected="true" type="button"><span class="mono">Phase 01</span><b lang="es">Instalación</b><small>Les premières semaines</small></button>
+        <button role="tab" id="t-ph2" aria-controls="p-ph2" aria-selected="false" type="button"><span class="mono">Phase 02</span><b lang="es">Expansión</b><small>Du 2ᵉ au 6ᵉ mois</small></button>
+        <button role="tab" id="t-ph3" aria-controls="p-ph3" aria-selected="false" type="button"><span class="mono">Phase 03</span><b lang="es">Consolidación</b><small>Au-delà de 6 mois</small></button>
+      </div>
+      <div class="phases__panel" role="tabpanel" id="p-ph1" aria-labelledby="t-ph1" tabindex="0">
+        <div><h3>Reprendre l’île et poser les règles</h3>
+          <ul class="ticks"><li>Prise en main de Cayo Perico et de ses points d’entrée.</li><li>Mise en place du Gouvernement et de la Guardia, postes attribués.</li><li>Intégration des 25 membres : fiches personnages, accent, lore, code.</li><li>Scène d’ouverture : l’investiture publique du nouveau pouvoir.</li></ul></div>
+        <aside class="city"><p class="kicker">Pour la ville</p><p>Une île de nouveau ouverte, avec des règles d’accès claires et des interlocuteurs identifiés.</p></aside>
+      </div>
+      <div class="phases__panel" role="tabpanel" id="p-ph2" aria-labelledby="t-ph2" tabindex="0" hidden>
+        <div><h3>Développer l’économie, légale et cachée</h3>
+          <ul class="ticks"><li>Montée en puissance des Operaciones : ateliers, convois, routes.</li><li>Contrats, alliances et rivalités avec les organisations de la ville.</li><li>Événements publics réguliers organisés par le Gouvernement.</li><li>Premiers arcs narratifs : enquêtes, infiltrés, crises politiques.</li></ul></div>
+        <aside class="city"><p class="kicker">Pour la ville</p><p>Des contrats, des tensions et des opportunités pour les autres groupes, légaux comme illégaux.</p></aside>
+      </div>
+      <div class="phases__panel" role="tabpanel" id="p-ph3" aria-labelledby="t-ph3" tabindex="0" hidden>
+        <div><h3>Durer, et faire évoluer l’histoire</h3>
+          <ul class="ticks"><li>Arcs longs : élections sur l’île, scandales, trahisons internes.</li><li>Renouvellement des personnages et montée en grade des membres.</li><li>Une île dont l’histoire évolue avec les joueurs, pas un décor figé.</li><li>Un projet stable qui ne dépend pas d’une seule personne.</li></ul></div>
+        <aside class="city"><p class="kicker">Pour la ville</p><p>Une île qui a une mémoire, des personnages connus et des histoires qui continuent.</p></aside>
+      </div>
+    </div>
+    <ul class="pledges" data-reveal>
+      <li><h3>Activité régulière</h3><p>Une présence en jeu constante, pas seulement les soirs d’événement.</p></li>
+      <li><h3>Respect du règlement</h3><p>Le règlement général et illégal de RedSide reste le cadre de chaque scène.</p></li>
+      <li><h3>Encadrement</h3><p>Les nouveaux sont formés au lore, à l’accent et au code avant d’être lâchés.</p></li>
+      <li><h3>Dialogue avec le staff</h3><p>Un lead et un co-lead joignables, qui rendent des comptes.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ VI. GOBIERNO ============================ -->
+<section class="chapter inst gobierno-bg" id="gobierno" data-chapter="VI — Gobierno" data-double>
+  <div class="wrap">
+    <header class="chead inst__head" data-reveal>
+      <span class="chead__n" aria-hidden="true">VI</span>
+      <p class="kicker">Capítulo VI · Couverture légale 1/2</p>
+      <h2 class="display"><span lang="es">Gobierno de Cayo Perico</span></h2>
+      <p class="chead__sub">Une vraie administration, jouée au quotidien. Pas un gouvernement qui tourne pour la forme : un lieu de RP pur et dur.</p>
+    </header>
+    <div class="inst__stage" data-reveal>
+      <figure class="frame inst__fig">
+        <picture><source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/img/gobierno-p-578.webp 578w" sizes="100vw"><img src="assets/img/gobierno-768.webp" srcset="assets/img/gobierno-1680.webp 1680w, assets/img/gobierno-1280.webp 1280w, assets/img/gobierno-768.webp 768w" sizes="(min-width: 960px) 1200px, 100vw" width="1680" height="720" alt="La délégation du FRC alignée devant ses véhicules au coucher du soleil" decoding="async" loading="lazy"></picture>
+        <figcaption class="mono">Exp. 027 — La délégation</figcaption>
+      </figure>
+      <div class="inst__card">
+        <button class="switch" type="button" data-double-toggle aria-pressed="false">
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          <span class="switch__labels"><span class="switch__a">Vue publique</span><span class="switch__b">Vue FRC</span></span>
+        </button>
+        <div data-view="public" aria-live="polite">
+          <h3>Ce que voit la ville</h3>
+          <p>Le Gouvernement administre l’île : il accueille les visiteurs, délivre les autorisations, gère les infrastructures et entretient des relations diplomatiques avec la ville.</p>
+        </div>
+        <div data-view="frc" aria-live="polite" hidden>
+          <h3>Ce que fait la Fuerza</h3>
+          <p>Derrière la façade, chaque décision sert le cartel : autorisations sélectives, informations récoltées sur les visiteurs, protection politique des opérations.</p>
+        </div>
+      </div>
+    </div>
+    <div class="inst__cols">
+      <div data-reveal>
+        <p class="kicker">Scènes portées par le Gouvernement</p>
+        <ol class="scenes-list">
+          <li><b>Investiture et discours publics</b> du nouveau pouvoir de l’île.</li>
+          <li><b>Audiences diplomatiques</b> avec les autorités et les entreprises de la ville.</li>
+          <li><b>Visas et permis d’accès</b> : demandes, refus, pots-de-vin, passe-droits.</li>
+          <li><b>Crises politiques</b> : scandales, corruption, opposition interne.</li>
+          <li><b>Événements officiels</b> : fête de l’île, réceptions, conférences de presse.</li>
+        </ol>
+      </div>
+      <div data-reveal>
+        <p class="kicker">Postes</p>
+        <ul class="posts">
+          <li><span lang="es">El Presidente</span><small>Le visage public de l’île</small></li>
+          <li><span lang="es">Ministro del Interior</span><small>Administration, visas, sécurité civile</small></li>
+          <li><span lang="es">Ministro de Relaciones Exteriores</span><small>Diplomatie avec la ville</small></li>
+          <li><span lang="es">Portavoz</span><small>Communication et presse</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ VII. GUARDIA ============================ -->
+<section class="chapter inst inst--alt" id="guardia" data-chapter="VII — Guardia" data-double>
+  <div class="wrap">
+    <header class="chead inst__head" data-reveal>
+      <span class="chead__n" aria-hidden="true">VII</span>
+      <p class="kicker">Capítulo VII · Couverture légale 2/2</p>
+      <h2 class="display"><span lang="es">Guardia de Cayo Perico</span></h2>
+      <p class="chead__sub">La force armée officielle de l’île. Elle protège, contrôle et impose sa présence, et crée des scènes avec tous ceux qui approchent.</p>
+    </header>
+    <div class="inst__stage inst__stage--center" data-reveal>
+      <figure class="frame inst__fig">
+        <picture><img src="assets/img/guardia-768.webp" srcset="assets/img/guardia-1600.webp 1600w, assets/img/guardia-1280.webp 1280w, assets/img/guardia-768.webp 768w" sizes="(min-width: 960px) 1200px, 100vw" width="1600" height="900" alt="Deux gardes armés en gilet pare-balles devant un fourgon ouvert" decoding="async" loading="lazy"></picture>
+        <figcaption class="mono">Exp. 031 — Poste de contrôle</figcaption>
+      </figure>
+      <div class="inst__card">
+        <button class="switch" type="button" data-double-toggle aria-pressed="false">
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          <span class="switch__labels"><span class="switch__a">Vue publique</span><span class="switch__b">Vue FRC</span></span>
+        </button>
+        <div data-view="public" aria-live="polite">
+          <h3>Ce que voit la ville</h3>
+          <p>Une armée locale disciplinée : sécurité du territoire, contrôle des accès, protection des institutions et des visiteurs.</p>
+        </div>
+        <div data-view="frc" aria-live="polite" hidden>
+          <h3>Ce que fait la Fuerza</h3>
+          <p>En réalité, l’armée privée du cartel : elle protège les opérations, filtre ceux qui approchent et répond par la force quand il le faut.</p>
+        </div>
+      </div>
+    </div>
+    <div class="inst__cols">
+      <div data-reveal>
+        <p class="kicker">Scènes portées par la Guardia</p>
+        <ol class="scenes-list">
+          <li><b>Contrôles à l’arrivée</b> au port et à l’aérodrome : papiers, fouilles, refoulements.</li>
+          <li><b>Patrouilles</b> terrestres, maritimes et aériennes autour de l’île.</li>
+          <li><b>Arrestations et interrogatoires</b> des intrus, puis négociations de libération.</li>
+          <li><b>Entraînements et cérémonies</b> militaires, ouverts aux visiteurs.</li>
+          <li><b>Incidents de frontière</b> avec les groupes de la ville, dans le respect des règles de conflit.</li>
+        </ol>
+      </div>
+      <div data-reveal>
+        <p class="kicker">Grades</p>
+        <ul class="posts">
+          <li><span lang="es">Comandante</span><small>Commandement de la Guardia</small></li>
+          <li><span lang="es">Capitán</span><small>Chef de section</small></li>
+          <li><span lang="es">Sargento</span><small>Chef de patrouille</small></li>
+          <li><span lang="es">Guardia</span><small>Garde de l’île</small></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="frame inst__wide" data-reveal>
+      <picture><img src="assets/img/guardia-2-768.webp" srcset="assets/img/guardia-2-1600.webp 1600w, assets/img/guardia-2-1280.webp 1280w, assets/img/guardia-2-768.webp 768w" sizes="(min-width: 1320px) 1240px, 100vw" width="1600" height="900" alt="Le char blanc de la Guardia entouré de pick-ups armés et de membres sur la plage" decoding="async" loading="lazy"></picture>
+      <figcaption class="mono">Exp. 033 — La Guardia au complet sur la côte</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ VIII. OPERACIONES ============================ -->
+<section class="chapter ops" id="operaciones" data-chapter="VIII — Operaciones">
+  <div class="wrap">
+    <header class="chead" data-reveal>
+      <span class="chead__n" aria-hidden="true">VIII</span>
+      <p class="kicker">Capítulo VIII · Côté illégal</p>
+      <h2 class="display"><span lang="es">Operaciones</span> <em>la face cachée.</em></h2>
+      <p class="chead__sub">Pas de farm silencieux : chaque opération implique d’autres joueurs, acheteurs, rivaux ou forces de l’ordre.</p>
+    </header>
+    <div class="mosaic" data-reveal>
+      <figure class="frame mosaic__a"><picture><img src="assets/img/illegal-1-768.webp" srcset="assets/img/illegal-1-1600.webp 1600w, assets/img/illegal-1-1280.webp 1280w, assets/img/illegal-1-768.webp 768w" sizes="(min-width: 960px) 62vw, 100vw" width="1600" height="900" alt="L’atelier clandestin sous la tôle, membres au travail autour des tables" decoding="async" loading="lazy"></picture></figure>
+      <figure class="frame mosaic__b"><picture><img src="assets/img/illegal-2-600.webp" srcset="assets/img/illegal-2-900.webp 900w, assets/img/illegal-2-600.webp 600w" sizes="(min-width: 960px) 34vw, 100vw" width="900" height="900" alt="Vue plongeante sur deux membres penchés sur une table de travail" decoding="async" loading="lazy"></picture></figure>
+      <figure class="frame mosaic__c"><picture><img src="assets/img/illegal-3-768.webp" srcset="assets/img/illegal-3-1600.webp 1600w, assets/img/illegal-3-1280.webp 1280w, assets/img/illegal-3-768.webp 768w" sizes="(min-width: 960px) 62vw, 100vw" width="1600" height="900" alt="Hélicoptère posé sur le toit et mitrailleuse montée sur un pick-up" decoding="async" loading="lazy"></picture></figure>
+      <div class="mosaic__quote"><p>« Une opération qui ne crée pas de scène <span>n’est pas une opération.</span> »</p><p class="mono">Exp. 040 — 042 · Le camp des Operaciones</p></div>
+    </div>
+    <ul class="poles">
+      <li data-reveal><p class="poles__n mono">01</p><h3 lang="es">Producción</h3><p>Ateliers clandestins sur l’île, sous la protection de la Guardia.</p></li>
+      <li data-reveal><p class="poles__n mono">02</p><h3 lang="es">Logística</h3><p>Convois terrestres, routes maritimes et aériennes, gestion des stocks.</p></li>
+      <li data-reveal><p class="poles__n mono">03</p><h3 lang="es">Contratos</h3><p>Ventes et accords avec les organisations de la ville, négociations sur la plage.</p></li>
+      <li data-reveal><p class="poles__n mono">04</p><h3 lang="es">Seguridad</h3><p>Protection armée des opérations, gestion des traîtres et des fuites.</p></li>
+      <li data-reveal><p class="poles__n mono">05</p><h3 lang="es">Inteligencia</h3><p>Informateurs en ville, renseignements récoltés par le Gouvernement.</p></li>
+      <li data-reveal><p class="poles__n mono">06</p><h3 lang="es">Diplomacia</h3><p>Alliances, trêves et guerres d’influence avec les autres groupes, encadrées par le règlement.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ IX. SCÈNES ============================ -->
+<section class="chapter scenes" id="escenas" data-chapter="IX — Scènes RP" data-scenes>
+  <div class="wrap">
+    <header class="chead chead--center" data-reveal>
+      <span class="chead__n" aria-hidden="true">IX</span>
+      <p class="kicker">Capítulo IX · Scènes RP</p>
+      <h2 class="display">Ce qui se jouera <em>sur l’île.</em></h2>
+      <p class="chead__sub">Des exemples concrets de scènes que le FRC proposera à la ville. Filtrez par type.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filtrer les scènes">
+      <button type="button" data-filter="all" aria-pressed="true">Toutes</button>
+      <button type="button" data-filter="legal" aria-pressed="false">Légal</button>
+      <button type="button" data-filter="illegal" aria-pressed="false">Illégal</button>
+      <button type="button" data-filter="guardia" aria-pressed="false">Guardia</button>
+      <button type="button" data-filter="ville" aria-pressed="false">Ouvert à la ville</button>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-scenes-count></p>
+    <ul class="scards">
+      <li class="scard" data-tags="legal ville"><p class="scard__n mono">Escena 01</p><h3>L’investiture</h3><p>Le nouveau pouvoir prête serment devant les invités de la ville. Discours, protocole, et déjà des rumeurs.</p><p class="tags"><span>Légal</span><span>Ville</span></p></li>
+      <li class="scard" data-tags="legal guardia ville"><p class="scard__n mono">Escena 02</p><h3>Visa refusé</h3><p>Un groupe se présente au port sans autorisation. Négocier, payer ou repartir : la Guardia décide.</p><p class="tags"><span>Légal</span><span>Guardia</span><span>Ville</span></p></li>
+      <li class="scard" data-tags="illegal"><p class="scard__n mono">Escena 03</p><h3>Le convoi</h3><p>Un chargement quitte l’île sous escorte. Tout le monde n’est pas au courant, et tout le monde n’est pas loyal.</p><p class="tags"><span>Illégal</span></p></li>
+      <li class="scard" data-tags="illegal ville"><p class="scard__n mono">Escena 04</p><h3>Rendez-vous sur la plage</h3><p>Une organisation de la ville vient négocier un contrat. Les armes restent dans les voitures. En principe.</p><p class="tags"><span>Illégal</span><span>Ville</span></p></li>
+      <li class="scard" data-tags="legal ville"><p class="scard__n mono">Escena 05</p><h3 lang="es">Fiesta de la Isla</h3><p>La fête de l’île, ouverte à tous : musique, cuisine cubaine, concours. Et des affaires qui se règlent en coulisses.</p><p class="tags"><span>Légal</span><span>Ville</span></p></li>
+      <li class="scard" data-tags="illegal guardia"><p class="scard__n mono">Escena 06</p><h3 lang="es">El chivato</h3><p>Une information a fuité. La Fuerza traque l’informateur dans ses propres rangs.</p><p class="tags"><span>Illégal</span><span>Guardia</span></p></li>
+      <li class="scard" data-tags="legal ville"><p class="scard__n mono">Escena 07</p><h3>Le scandale</h3><p>Un journaliste publie des photos compromettantes. Conférence de presse, démenti, et règlement de comptes.</p><p class="tags"><span>Légal</span><span>Ville</span></p></li>
+      <li class="scard" data-tags="guardia ville"><p class="scard__n mono">Escena 08</p><h3>Exercice militaire</h3><p>La Guardia fait une démonstration de force au large de l’île, sous les yeux des invités.</p><p class="tags"><span>Guardia</span><span>Ville</span></p></li>
+      <li class="scard" data-tags="guardia legal ville"><p class="scard__n mono">Escena 09</p><h3>Les prisonniers de l’île</h3><p>Des intrus sont arrêtés. Leur groupe doit négocier leur libération avec le Gouvernement.</p><p class="tags"><span>Guardia</span><span>Légal</span><span>Ville</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ X. DIRECTION ============================ -->
+<section class="chapter direction" id="direccion" data-chapter="X — Direction">
+  <div class="wrap direction__grid">
+    <figure class="frame direction__fig" data-reveal>
+      <picture><img src="assets/img/direction-600.webp" srcset="assets/img/direction-900.webp 900w, assets/img/direction-600.webp 600w" sizes="(min-width: 960px) 40vw, 100vw" width="900" height="900" alt="Deux membres du FRC devant un 4x4 au crépuscule, l’un debout bras croisés, l’autre assis sur le capot" decoding="async" loading="lazy"></picture>
+      <figcaption class="mono">Exp. 050 — La direction</figcaption>
+    </figure>
+    <div>
+      <header class="chead" data-reveal>
+        <span class="chead__n" aria-hidden="true">X</span>
+        <p class="kicker">Capítulo X · Direction</p>
+        <h2 class="display">Ceux qui <em>répondent du projet.</em></h2>
+      </header>
+      <article class="leader" data-reveal>
+        <p class="leader__rank mono">El Jefe · Lead</p>
+        <h3>Efran</h3>
+        <p>A déjà dirigé deux projets Cayo Perico, aux côtés de Zirelia et du groupe des Grinners. Il porte la vision du FRC, le recrutement, la diplomatie et le lien avec le staff.</p>
+      </article>
+      <article class="leader" data-reveal>
+        <p class="leader__rank mono">El Segundo · Co-lead</p>
+        <h3>Smok</h3>
+        <p>Bras droit du Jefe. Il gère l’organisation interne, encadre les membres et fait le relais sur le terrain.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ XI. MEMBRES ============================ -->
+<section class="chapter members" id="miembros" data-chapter="XI — Membres">
+  <div class="wrap">
+    <header class="chead chead--split" data-reveal>
+      <div>
+        <span class="chead__n" aria-hidden="true">XI</span>
+        <p class="kicker">Capítulo XI · Membres</p>
+        <h2 class="display">Los <em>veinticinco.</em></h2>
+      </div>
+      <p class="members__count"><span class="mono">Dossiers attribués</span><strong data-members-count>2 / 25</strong></p>
+    </header>
+    <div class="filters" role="group" aria-label="Filtrer les membres par branche">
+      <button type="button" data-member-filter="all" aria-pressed="true">Tous</button>
+      <button type="button" data-member-filter="direccion" aria-pressed="false">Dirección</button>
+      <button type="button" data-member-filter="gobierno" aria-pressed="false">Gobierno</button>
+      <button type="button" data-member-filter="guardia" aria-pressed="false">Guardia</button>
+      <button type="button" data-member-filter="operaciones" aria-pressed="false">Operaciones</button>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-members-live></p>
+    <ul class="mgrid" data-members></ul>
+  </div>
+</section>
+
+<dialog id="member" class="sheet" aria-labelledby="member-name">
+  <div class="sheet__inner">
+    <button class="icon-btn sheet__close" type="button" data-close aria-label="Fermer la fiche"><span aria-hidden="true">✕</span></button>
+    <p class="mono sheet__num" data-m-num></p>
+    <h3 class="sheet__name" id="member-name" data-m-name></h3>
+    <p class="sheet__rank" data-m-rank></p>
+    <dl class="sheet__meta"><dt class="mono">Branche</dt><dd data-m-branch></dd></dl>
+    <p class="sheet__bio" data-m-bio></p>
+    <p class="sheet__stamp" aria-hidden="true">FRC</p>
+  </div>
+</dialog>
+
+<!-- ============================ XII. VÉHICULES ============================ -->
+<section class="chapter vehicles" id="vehiculos" data-chapter="XII — Véhicules">
+  <div class="banner banner--short" data-reveal>
+    <picture><img class="parallax" src="assets/img/vehicules-768.webp" srcset="assets/img/vehicules-1920.webp 1920w, assets/img/vehicules-1280.webp 1280w, assets/img/vehicules-768.webp 768w" sizes="100vw" width="1920" height="823" alt="Une voiture blindée vert olive au premier plan, pick-ups armés et membres derrière, sur une plage" decoding="async" loading="lazy" data-parallax></picture>
+    <div class="banner__text wrap">
+      <span class="chead__n" aria-hidden="true">XII</span>
+      <p class="kicker">Capítulo XII · Parc automobile</p>
+      <h2 class="display">Nos <em>véhicules.</em></h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="vtabs" data-vehicles></div>
+  </div>
+</section>
+
+<!-- ============================ XIII. ARCHIVES ============================ -->
+<section class="chapter archives" id="archivos" data-chapter="XIII — Archives">
+  <div class="wrap">
+    <header class="chead chead--split" data-reveal>
+      <div>
+        <span class="chead__n" aria-hidden="true">XIII</span>
+        <p class="kicker">Capítulo XIII · Archives</p>
+        <h2 class="display">Cayo Perico, <em>2026.</em></h2>
+      </div>
+      <p class="chead__sub">Environ six mois sur l’île début 2026. Touchez une photo pour l’ouvrir en grand.</p>
+    </header>
+    <ul class="gallery">
+      <li class="gallery__cell gallery__cell--wide"><button class="gallery__item" type="button" data-full="assets/img/full-convoi-1919.webp" data-w="1919" data-h="1028" data-caption="Le camp, à l’heure dorée" aria-haspopup="dialog" aria-label="Agrandir : Le camp, à l’heure dorée"><img src="assets/img/g-convoi-800.webp" srcset="assets/img/g-convoi-1200.webp 1200w, assets/img/g-convoi-800.webp 800w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="1200" height="600" alt="Le camp : convoi de 4x4, moto et hélicoptère sur le toit" decoding="async" loading="lazy"><span class="gallery__cap">Le camp, à l’heure dorée</span></button></li>
+      <li class="gallery__cell gallery__cell--tall"><button class="gallery__item" type="button" data-full="assets/img/full-moto-1919.webp" data-w="1919" data-h="1024" data-caption="Sous la tôle de l’atelier" aria-haspopup="dialog" aria-label="Agrandir : Sous la tôle de l’atelier"><img src="assets/img/g-moto-480.webp" srcset="assets/img/g-moto-700.webp 700w, assets/img/g-moto-480.webp 480w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="700" height="933" alt="Un membre tatoué, cigarette aux lèvres, près de sa moto" decoding="async" loading="lazy"><span class="gallery__cap">Sous la tôle de l’atelier</span></button></li>
+      <li class="gallery__cell gallery__cell--land"><button class="gallery__item" type="button" data-full="assets/img/full-van-1919.webp" data-w="1919" data-h="978" data-caption="Poste de contrôle" aria-haspopup="dialog" aria-label="Agrandir : Poste de contrôle"><img src="assets/img/g-van-700.webp" srcset="assets/img/g-van-1000.webp 1000w, assets/img/g-van-700.webp 700w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="1000" height="750" alt="Deux gardes armés devant un fourgon ouvert" decoding="async" loading="lazy"><span class="gallery__cap">Poste de contrôle</span></button></li>
+      <li class="gallery__cell gallery__cell--land"><button class="gallery__item" type="button" data-full="assets/img/full-heli-1919.webp" data-w="1919" data-h="1030" data-caption="Le toit et l’hélicoptère" aria-haspopup="dialog" aria-label="Agrandir : Le toit et l’hélicoptère"><img src="assets/img/g-heli-700.webp" srcset="assets/img/g-heli-1000.webp 1000w, assets/img/g-heli-700.webp 700w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="1000" height="750" alt="Membres sur le toit à côté de l’hélicoptère, mitrailleuse au premier plan" decoding="async" loading="lazy"><span class="gallery__cap">Le toit et l’hélicoptère</span></button></li>
+      <li class="gallery__cell gallery__cell--square"><button class="gallery__item" type="button" data-full="assets/img/full-vigne-1918.webp" data-w="1918" data-h="978" data-caption="La plantation, vue du ciel" aria-haspopup="dialog" aria-label="Agrandir : La plantation, vue du ciel"><img src="assets/img/g-vigne-560.webp" srcset="assets/img/g-vigne-800.webp 800w, assets/img/g-vigne-560.webp 560w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="800" height="800" alt="Vue aérienne des 4x4 dans la plantation" decoding="async" loading="lazy"><span class="gallery__cap">La plantation, vue du ciel</span></button></li>
+      <li class="gallery__cell gallery__cell--land"><button class="gallery__item" type="button" data-full="assets/img/full-abri-1919.webp" data-w="1919" data-h="1026" data-caption="Devant l’atelier" aria-haspopup="dialog" aria-label="Agrandir : Devant l’atelier"><img src="assets/img/g-abri-700.webp" srcset="assets/img/g-abri-1000.webp 1000w, assets/img/g-abri-700.webp 700w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="1000" height="750" alt="Quatre membres devant l’atelier, sous la tôle" decoding="async" loading="lazy"><span class="gallery__cap">Devant l’atelier</span></button></li>
+      <li class="gallery__cell gallery__cell--wide"><button class="gallery__item" type="button" data-full="assets/img/full-ligne2-1919.webp" data-w="1919" data-h="978" data-caption="La ligne" aria-haspopup="dialog" aria-label="Agrandir : La ligne"><img src="assets/img/g-ligne2-800.webp" srcset="assets/img/g-ligne2-1200.webp 1200w, assets/img/g-ligne2-800.webp 800w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="1200" height="600" alt="La ligne de membres masqués contre le hangar rouge" decoding="async" loading="lazy"><span class="gallery__cap">La ligne</span></button></li>
+      <li class="gallery__cell gallery__cell--square"><button class="gallery__item" type="button" data-full="assets/img/full-table-1919.webp" data-w="1919" data-h="981" data-caption="La table de travail" aria-haspopup="dialog" aria-label="Agrandir : La table de travail"><img src="assets/img/g-table-560.webp" srcset="assets/img/g-table-800.webp 800w, assets/img/g-table-560.webp 560w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="800" height="800" alt="Vue plongeante sur une table de travail" decoding="async" loading="lazy"><span class="gallery__cap">La table de travail</span></button></li>
+      <li class="gallery__cell gallery__cell--wide"><button class="gallery__item" type="button" data-full="assets/img/full-tank-1920.webp" data-w="1920" data-h="840" data-caption="La Guardia sur la côte" aria-haspopup="dialog" aria-label="Agrandir : La Guardia sur la côte"><img src="assets/img/g-tank-800.webp" srcset="assets/img/g-tank-1200.webp 1200w, assets/img/g-tank-800.webp 800w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="1200" height="600" alt="Le char blanc et les pick-ups armés sur la plage" decoding="async" loading="lazy"><span class="gallery__cap">La Guardia sur la côte</span></button></li>
+      <li class="gallery__cell gallery__cell--wide"><button class="gallery__item" type="button" data-full="assets/img/full-dab-1919.webp" data-w="1919" data-h="1024" data-caption="Pause à l’atelier" aria-haspopup="dialog" aria-label="Agrandir : Pause à l’atelier"><img src="assets/img/g-dab-800.webp" srcset="assets/img/g-dab-1200.webp 1200w, assets/img/g-dab-800.webp 800w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="1200" height="600" alt="Un membre fait un dab devant l’atelier, les autres travaillent derrière" decoding="async" loading="lazy"><span class="gallery__cap">Pause à l’atelier</span></button></li>
+      <li class="gallery__cell gallery__cell--land"><button class="gallery__item" type="button" data-full="assets/img/full-bbq-1919.webp" data-w="1919" data-h="978" data-caption="Soirée au camp" aria-haspopup="dialog" aria-label="Agrandir : Soirée au camp"><img src="assets/img/g-bbq-700.webp" srcset="assets/img/g-bbq-1000.webp 1000w, assets/img/g-bbq-700.webp 700w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="1000" height="750" alt="Le groupe réuni au crépuscule autour des véhicules" decoding="async" loading="lazy"><span class="gallery__cap">Soirée au camp</span></button></li>
+      <li class="gallery__cell gallery__cell--land"><button class="gallery__item" type="button" data-full="assets/img/full-plage-1920.webp" data-w="1920" data-h="839" data-caption="Arrivée sur la plage" aria-haspopup="dialog" aria-label="Agrandir : Arrivée sur la plage"><img src="assets/img/g-plage-700.webp" srcset="assets/img/g-plage-1000.webp 1000w, assets/img/g-plage-700.webp 700w" sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" width="1000" height="750" alt="Membres armés autour d’une voiture blindée vert olive sur la plage" decoding="async" loading="lazy"><span class="gallery__cap">Arrivée sur la plage</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<dialog id="lightbox" class="lightbox" aria-label="Visionneuse de photos">
+  <div class="lightbox__inner">
+    <div class="lightbox__bar">
+      <p class="mono" data-lb-num></p>
+      <button class="icon-btn" type="button" data-close aria-label="Fermer la visionneuse"><span aria-hidden="true">✕</span></button>
+    </div>
+    <figure class="lightbox__fig">
+      <img data-lb-img alt="" decoding="async">
+      <figcaption data-lb-cap></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Photo précédente"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Photo suivante"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
+</dialog>
+
+<!-- ============================ FIN ============================ -->
+<section class="finale" aria-label="Conclusion">
+  <div class="finale__bg" aria-hidden="true"><picture><img class="parallax" src="assets/img/fin-768.webp" srcset="assets/img/fin-1831.webp 1831w, assets/img/fin-1280.webp 1280w, assets/img/fin-768.webp 768w" sizes="100vw" width="1831" height="1030" alt="" decoding="async" loading="lazy" data-parallax></picture></div>
+  <div class="wrap finale__inner" data-reveal>
+    <p class="kicker">Fin del expediente</p>
+    <h2 class="display">Cayo Perico mérite <em>du RP pur et dur.</em></h2>
+    <p class="finale__sub">La Fuerza Revolucionaria Cubana s’engage à porter ce projet sur le long terme.</p>
+    <div class="countdown" aria-live="off">
+      <strong data-countdown>—</strong>
+      <span data-countdown-label>jours avant la réponse du staff</span>
+    </div>
+    <a class="btn btn--ghost" href="#top">Revenir au début <svg aria-hidden="true" class="up"><use href="#i-down"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="brand brand--foot"><span class="brand__mark" aria-hidden="true"><svg><use href="#i-star"/></svg></span><span class="brand__name">Fuerza Revolucionaria Cubana</span></p>
+    <p class="footer__note">Projet roleplay fictif pour le serveur FiveM RedSide. Personnages, lieux et organisations sont des éléments de jeu (GTA V). Aucune affiliation avec des personnes ou des groupes réels.</p>
+    <p class="mono footer__meta">Expediente CP-2712 · <span data-year>2026</span></p>
+  </div>
+</footer>
+</body>
+</html>
