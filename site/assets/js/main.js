@@ -465,7 +465,33 @@ function initParallax() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Protection du contenu (dissuasion : copie, clic droit, raccourcis)  */
+/* ------------------------------------------------------------------ */
+function initProtection() {
+  const notice = '© Fuerza Revolucionaria Cubana — contenu protégé.';
+  const block = (e) => {
+    e.preventDefault();
+    if (e.clipboardData) e.clipboardData.setData('text/plain', notice);
+  };
+  document.addEventListener('copy', block);
+  document.addEventListener('cut', block);
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('dragstart', (e) => e.preventDefault());
+  document.addEventListener('selectstart', (e) => e.preventDefault());
+  document.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+    if ((mod && ['a', 'c', 'x', 's', 'u', 'p'].includes(k))
+      || (mod && e.shiftKey && ['i', 'j', 'c'].includes(k))
+      || e.key === 'F12') {
+      e.preventDefault();
+    }
+  });
+}
+
+/* ------------------------------------------------------------------ */
 function boot() {
+  initProtection();
   initReveal();
   initHeader();
   initMenu();

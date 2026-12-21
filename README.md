@@ -84,6 +84,7 @@ Dossier à publier : `site`. Aucune commande de build. Le fichier `site/_headers
 - **Content Security Policy stricte** (`default-src 'none'`), avec **Trusted Types** : seuls les fichiers du site peuvent s'exécuter, aucun script ou style en ligne n'est accepté.
 - **Aucune injection HTML possible** : le contenu dynamique (membres, véhicules) est créé avec `textContent` / `createElement`, jamais `innerHTML`.
 - **Images nettoyées** : toutes les métadonnées (EXIF, localisation, logiciel…) ont été retirées.
+- **Protection anti-copie (dissuasive)** : sélection du texte, copier/couper, clic droit, glisser des images, impression et raccourcis (Ctrl+A/C/S/U/P, F12) sont bloqués. Cela décourage la copie mais ne peut pas l'empêcher totalement (captures d'écran, code source).
 - **Non indexé** : `noindex` + `robots.txt` pour que le dossier n'apparaisse pas dans les moteurs de recherche.
 - **Aucun referrer** envoyé, aucun formulaire.
 - **CI** : le workflow bloque toute publication si un script en ligne, un gestionnaire `on…=`, un attribut `style`, une ressource externe ou une API d'injection apparaît.

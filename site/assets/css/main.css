@@ -55,6 +55,9 @@ body::after { /* grain argentique */
   background: url('../img/grain.png') repeat; opacity: .45; mix-blend-mode: overlay;
 }
 img, svg { display: block; max-width: 100%; }
+/* Protection du contenu : pas de sélection, pas de glisser-déposer des images */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+img { -webkit-user-drag: none; user-drag: none; }
 img { height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -677,7 +680,6 @@ html.js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(28px); }
 
 /* ---------- Impression ---------- */
 @media print {
-  body::after, .topbar, .hero__controls, .hero__scroll, .filters, .switch { display: none !important; }
-  html.js [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
-  .chapter { break-inside: avoid-page; }
+  body > * { display: none !important; }
+  body::after { content: 'Document protégé — Fuerza Revolucionaria Cubana'; position: static; display: block; padding: 40px; background: none; opacity: 1; mix-blend-mode: normal; color: #000; font: 16px sans-serif; }
 }
