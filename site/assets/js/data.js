@@ -38,7 +38,7 @@ export const MEMBERS = Object.freeze([
     rank: 'El Jefe',
     role: 'Lead du projet',
     branch: 'direccion',
-    bio: 'Fondateur et chef de la Fuerza. A déjà dirigé deux projets Cayo Perico, aux côtés de Zirelia et du groupe des Grinners. Porte la vision, le recrutement et la diplomatie du groupe.',
+    bio: 'Fondateur et chef de la Fuerza. A déjà dirigé deux Cayo Perico : les Grinners, aux côtés de Zirelia. Porte la vision, le recrutement et la diplomatie du groupe.',
   },
   {
     name: 'Smok',
