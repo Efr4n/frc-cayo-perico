@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=ba866f544c">
+<link rel="stylesheet" href="assets/css/main.css?v=411c15541c">
 <script type="module" src="assets/js/main.js?v=7c60f0665b"></script>
 </head>
 <body>
@@ -452,33 +452,38 @@
       <span class="chead__n" aria-hidden="true">VIII</span>
       <p class="kicker">Capítulo VIII · Entreprises de l’île</p>
       <h2 class="display">Faire vivre <em>le LTD et le mécano.</em></h2>
-      <p class="chead__sub">Deux entreprises sont disponibles sur Cayo Perico : un LTD et un mécano. Nous voulons les faire vivre au quotidien, avec de vrais employés et de vrais clients, pour qu’elles deviennent des lieux de passage et de rencontre pour toute la ville.</p>
+      <p class="chead__sub">Deux entreprises disponibles sur Cayo Perico, à faire vivre avec de vrais employés et de vrais clients.</p>
     </header>
-    <div class="biz__grid">
-      <article class="bizcard" data-reveal>
-        <p class="bizcard__n mono">Entreprise 01</p>
-        <h3 class="bizcard__name">LTD</h3>
-        <p class="bizcard__tag">La supérette et la station-service de l’île</p>
-        <div class="bizcard__block"><p class="kicker">Au quotidien</p>
-          <ul class="ticks"><li>Ravitaillement des habitants, des visiteurs et des véhicules de passage.</li><li>Une caisse tenue par des employés identifiés, avec leurs horaires.</li></ul></div>
-        <div class="bizcard__block"><p class="kicker">Pour la ville</p>
-          <ul class="ticks"><li>Le premier arrêt en arrivant sur l’île.</li><li>Des emplois ouverts aux civils.</li><li>Des fournisseurs et des livraisons venus de la ville.</li></ul></div>
-        <div class="bizcard__block"><p class="kicker">En coulisses</p>
-          <ul class="ticks"><li>Un poste d’observation sur ceux qui arrivent et repartent.</li><li>Un lieu discret pour certains rendez-vous.</li></ul></div>
-      </article>
-      <article class="bizcard" data-reveal>
-        <p class="bizcard__n mono">Entreprise 02</p>
-        <h3 class="bizcard__name">Mécano</h3>
-        <p class="bizcard__tag">Le garage de Cayo Perico</p>
-        <div class="bizcard__block"><p class="kicker">Au quotidien</p>
-          <ul class="ticks"><li>Entretien et réparation des véhicules des habitants, des visiteurs et de la Guardia.</li><li>Dépannage partout sur l’île.</li></ul></div>
-        <div class="bizcard__block"><p class="kicker">Pour la ville</p>
-          <ul class="ticks"><li>Un garage de référence pour tous ceux qui viennent sur l’île.</li><li>Des mécaniciens recrutés, civils compris.</li><li>Des partenariats avec les garages de la ville pour les pièces.</li></ul></div>
-        <div class="bizcard__block"><p class="kicker">En coulisses</p>
-          <ul class="ticks"><li>La préparation et l’entretien des véhicules des convois.</li><li>Une connaissance précise de chaque véhicule qui passe sur l’île.</li></ul></div>
-      </article>
+    <div class="bizx" data-reveal>
+      <div class="bizx__corner" aria-hidden="true"></div>
+      <div class="bizx__co">
+        <p class="bizx__n mono">Entreprise 01</p>
+        <h3 class="bizx__name">LTD</h3>
+        <p class="bizx__tag">Supérette et station-service</p>
+      </div>
+      <div class="bizx__co">
+        <p class="bizx__n mono">Entreprise 02</p>
+        <h3 class="bizx__name">Mécano</h3>
+        <p class="bizx__tag">Le garage de l’île</p>
+      </div>
+
+      <p class="bizx__label mono">Au quotidien</p>
+      <p class="bizx__cell" data-co="LTD">Ravitaille les habitants, les visiteurs et les véhicules de passage. Une caisse tenue par des employés identifiés, avec leurs horaires.</p>
+      <p class="bizx__cell" data-co="Mécano">Entretient et répare les véhicules des habitants, des visiteurs et de la Guardia, et dépanne partout sur l’île.</p>
+
+      <p class="bizx__label mono">Pour la ville</p>
+      <p class="bizx__cell" data-co="LTD">Le premier arrêt en arrivant sur l’île : des emplois ouverts aux civils, des fournisseurs et des livraisons venus de la ville.</p>
+      <p class="bizx__cell" data-co="Mécano">Le garage de référence de l’île : des mécaniciens recrutés, civils compris, et des partenariats avec les garages de la ville.</p>
+
+      <p class="bizx__label mono bizx__label--red">En coulisses</p>
+      <p class="bizx__cell bizx__cell--dark" data-co="LTD">Un poste d’observation sur ceux qui arrivent et repartent, et un lieu discret pour certains rendez-vous.</p>
+      <p class="bizx__cell bizx__cell--dark" data-co="Mécano">La préparation des véhicules des convois, et une connaissance précise de chaque véhicule qui passe sur l’île.</p>
     </div>
-    <p class="biz__note" data-reveal>Les deux entreprises s’appuient sur le Gouvernement pour les autorisations et les événements, et sur la Guardia pour la sécurité. Elles donnent au côté légal une vraie économie et aux autres joueurs une raison concrète de venir sur l’île.</p>
+    <ul class="bizlinks" data-reveal>
+      <li><span class="mono">Gobierno</span>Autorisations et événements</li>
+      <li><span class="mono">Guardia</span>Sécurité des deux commerces</li>
+      <li><span class="mono">La ville</span>Une raison concrète de venir sur l’île</li>
+    </ul>
   </div>
 </section>
 
