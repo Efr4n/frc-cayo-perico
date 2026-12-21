@@ -691,6 +691,29 @@ html.js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(28px); }
   html.js [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
 }
 
+
+/* ---------- Synchronisation dossier Canva : stats, scènes, parc ---------- */
+.stats__list { grid-template-columns: repeat(3, 1fr); }
+.scard--legal { border-top: 3px solid #3f9a63; }
+.scard--illegal { border-top: 3px solid var(--red-2); }
+.scard--mixte { border-top: 3px solid #d68a3c; }
+.tags .tag--legal { color: #5fc187; border-color: rgba(95, 193, 135, .5); }
+.tags .tag--illegal { color: var(--red-2); border-color: rgba(224, 81, 63, .5); }
+.tags .tag--mixte { color: #e09a52; border-color: rgba(224, 154, 82, .5); }
+.vrule { margin: 0 0 32px; padding: 18px 22px; border: 1px solid var(--red); background: rgba(179, 38, 30, .12); color: var(--bone); font-size: 16px; }
+.vrule b { color: var(--red-2); font: 500 12px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; margin-right: 12px; }
+.vcard { min-height: 0; gap: 6px; }
+.vcard__img { width: 100%; height: 150px; object-fit: contain; margin-bottom: 10px; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .45)); }
+.vcard__zone { font: 500 10.5px/1.4 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; }
+.vcard__zone::before { content: '● '; }
+.vcard--offroad .vcard__zone { color: #5fc187; }
+.vcard--ville .vcard__zone { color: #e09a52; }
+.vcard--air .vcard__zone { color: var(--gold); }
+@media (max-width: 960px) {
+  .stats__list { grid-template-columns: repeat(2, 1fr); }
+  .stats__list li:last-child:nth-child(odd) { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+}
+
 /* ---------- Impression ---------- */
 @media print {
   body > * { display: none !important; }

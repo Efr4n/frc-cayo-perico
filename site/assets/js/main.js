@@ -3,7 +3,7 @@
  * Aucune injection de HTML, aucune évaluation de code, aucune ressource externe :
  * tout le contenu dynamique passe par textContent / createElement.
  */
-import { CONFIG, BRANCHES, MEMBERS, VEHICLE_CATEGORIES, VEHICLES } from './data.js';
+import { CONFIG, BRANCHES, MEMBERS, VEHICLE_CATEGORIES, VEHICLES, VEHICLE_ZONES } from './data.js';
 
 
 const doc = document.documentElement;
@@ -372,12 +372,13 @@ function initVehicles() {
       el('span', { className: 'vtabs__count', text: pad2(items.length) }),
     ]));
     const ul = el('ul', { className: 'vgrid' });
-    items.forEach((v, j) => {
-      const isEmpty = !v.model.trim();
-      ul.append(el('li', { className: `vcard${isEmpty ? ' vcard--empty' : ''}` }, [
-        el('span', { className: 'vcard__num', text: `${cat.label.slice(0, 3).toUpperCase()}-${pad2(j + 1)}` }),
-        el('span', { className: 'vcard__model', text: isEmpty ? 'Modèle à compléter' : v.model }),
-        el('span', { className: 'vcard__usage', text: isEmpty ? 'Usage à compléter' : v.usage }),
+    items.forEach((v) => {
+      const zone = VEHICLE_ZONES[v.zone] || '';
+      ul.append(el('li', { className: `vcard vcard--${v.zone}` }, [
+        el('img', { className: 'vcard__img', attrs: { src: `assets/img/vehiculos/${v.img}.webp`, alt: v.model, loading: 'lazy', decoding: 'async' } }),
+        el('span', { className: 'vcard__model', text: v.model }),
+        el('span', { className: 'vcard__zone', text: zone }),
+        v.usage ? el('span', { className: 'vcard__usage', text: v.usage }) : null,
       ]));
     });
     panels.append(el('div', {

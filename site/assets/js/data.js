@@ -71,25 +71,32 @@ export const MEMBERS = Object.freeze([
 // Catégories de véhicules (onglets de la section Véhicules).
 export const VEHICLE_CATEGORIES = Object.freeze([
   { id: 'terrestres', label: 'Terrestres' },
-  { id: 'blindes', label: 'Blindés' },
   { id: 'aeriens', label: 'Aériens' },
-  { id: 'maritimes', label: 'Maritimes' },
-  { id: 'motos', label: 'Motos' },
 ]);
 
 /*
- * VÉHICULES — à compléter.
+ * VÉHICULES
  * category : id d'une catégorie ci-dessus
  * model    : nom du modèle en jeu
- * usage    : à quoi il sert (convoi, patrouille, escorte…)
- * Laissez model vide pour afficher un emplacement « à compléter ».
+ * img      : nom du fichier dans assets/img/vehiculos/ (sans extension)
+ * zone     : 'offroad' (autorisé sur l'enceinte de l'île) | 'ville' (route uniquement) | 'air'
+ * usage    : à quoi il sert
  */
-const slot = (category) => ({ category, model: '', usage: '' });
-
 export const VEHICLES = Object.freeze([
-  slot('terrestres'), slot('terrestres'), slot('terrestres'), slot('terrestres'),
-  slot('blindes'), slot('blindes'), slot('blindes'),
-  slot('aeriens'), slot('aeriens'), slot('aeriens'),
-  slot('maritimes'), slot('maritimes'), slot('maritimes'),
-  slot('motos'), slot('motos'), slot('motos'),
+  { category: 'terrestres', model: 'Dodge Ram', img: 'ram', zone: 'offroad', usage: '' },
+  { category: 'terrestres', model: 'Bison HF', img: 'bison', zone: 'offroad', usage: '' },
+  { category: 'terrestres', model: 'Brabus 500', img: 'brabus500', zone: 'offroad', usage: '' },
+  { category: 'terrestres', model: 'Brabus 800', img: 'brabus800', zone: 'ville', usage: '' },
+  { category: 'terrestres', model: 'Komoda', img: 'komoda', zone: 'ville', usage: '' },
+  { category: 'terrestres', model: 'Griffon', img: 'griffon', zone: 'offroad', usage: '' },
+  { category: 'terrestres', model: 'Mesa XL', img: 'mesaxl', zone: 'offroad', usage: '' },
+  { category: 'terrestres', model: 'Rebla GTS', img: 'rebla', zone: 'ville', usage: '' },
+  { category: 'aeriens', model: 'Cargobob', img: 'cargobob', zone: 'air', usage: 'Ravitaillement de l’île, matériel lourd et extractions.' },
 ].map(Object.freeze));
+
+// Libellés des zones d'utilisation.
+export const VEHICLE_ZONES = Object.freeze({
+  offroad: 'Tout-terrain',
+  ville: 'Ville uniquement',
+  air: 'Transport lourd',
+});
