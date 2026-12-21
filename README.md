@@ -21,7 +21,7 @@ Site statique, sans dépendance, sans outil de build : il suffit d'héberger le 
 | VIII | Operaciones : la face cachée |
 | IX | Scènes RP proposées, filtrables |
 | X | Direction : Efran (El Jefe) & Smok (El Segundo) |
-| XI | Membres : 25 dossiers |
+| XI | Membres : 20 dossiers |
 | XII | Véhicules (à compléter) |
 | XIII | Archives : photos du projet 2026, visionneuse plein écran |
 
@@ -41,7 +41,7 @@ Tout se fait dans **un seul fichier** : [`site/assets/js/data.js`](site/assets/j
 },
 ```
 
-Gardez **25 entrées** au total (le nombre d'emplacements se règle avec `memberSlots`).
+Gardez **20 entrées** au total (le nombre d'emplacements se règle avec `memberSlots`).
 
 **Un véhicule :** remplacez un `slot('terrestres')` par :
 

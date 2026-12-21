@@ -10,7 +10,7 @@ export const CONFIG = Object.freeze({
   // Date de réponse du staff (AAAA-MM-JJ), utilisée pour le compte à rebours.
   responseDate: '2026-12-27',
   // Nombre d'emplacements membres affichés.
-  memberSlots: 25,
+  memberSlots: 20,
 });
 
 // Branches de l'organisation (utilisées par les filtres de la section Membres).
@@ -22,7 +22,7 @@ export const BRANCHES = Object.freeze({
 });
 
 /*
- * MEMBRES — 25 emplacements.
+ * MEMBRES — 20 emplacements.
  * name   : pseudo du personnage
  * rank   : rang (ex. Capitán, Teniente, Soldado, Novato…)
  * role   : poste précis (ex. Ministro del Interior, Comandante de la Guardia…)
@@ -47,11 +47,9 @@ export const MEMBERS = Object.freeze([
     branch: 'direccion',
     bio: 'Bras droit du Jefe. Gère l’organisation interne, encadre les membres et fait le relais sur le terrain.',
   },
-  empty(), empty(), empty(), empty(), empty(),
-  empty(), empty(), empty(), empty(), empty(),
-  empty(), empty(), empty(), empty(), empty(),
-  empty(), empty(), empty(), empty(), empty(),
-  empty(), empty(), empty(),
+  empty(), empty(), empty(), empty(), empty(), empty(),
+  empty(), empty(), empty(), empty(), empty(), empty(),
+  empty(), empty(), empty(), empty(), empty(), empty(),
 ].map(Object.freeze));
 
 // Catégories de véhicules (onglets de la section Véhicules).
