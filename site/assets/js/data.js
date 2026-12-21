@@ -10,7 +10,7 @@ export const CONFIG = Object.freeze({
   // Date de réponse du staff (AAAA-MM-JJ), utilisée pour le compte à rebours.
   responseDate: '2026-12-27',
   // Nombre d'emplacements membres affichés.
-  memberSlots: 20,
+  memberSlots: 21,
 });
 
 // Branches de l'organisation (utilisées par les filtres de la section Membres).
@@ -22,7 +22,7 @@ export const BRANCHES = Object.freeze({
 });
 
 /*
- * MEMBRES — 20 emplacements.
+ * MEMBRES — 21 emplacements.
  * name   : pseudo du personnage
  * rank   : rang (ex. Capitán, Teniente, Soldado, Novato…)
  * role   : poste précis (ex. Ministro del Interior, Comandante de la Guardia…)
@@ -36,20 +36,36 @@ export const MEMBERS = Object.freeze([
   {
     name: 'Efran',
     rank: 'El Jefe',
-    role: 'Lead du projet',
+    role: 'Amadeo Alvarez',
     branch: 'direccion',
     bio: 'Fondateur et chef de la Fuerza. A déjà dirigé deux projets Cayo Perico aux côtés de Zirelia, ainsi que le groupe des Grinners. Porte la vision, le recrutement et la diplomatie du groupe.',
   },
   {
-    name: 'Smok',
+    name: 'Smoke',
     rank: 'El Segundo',
-    role: 'Co-lead du projet',
+    role: 'Salazar Rodriguez',
     branch: 'direccion',
-    bio: 'Bras droit du Jefe. Gère l’organisation interne, encadre les membres et fait le relais sur le terrain.',
+    bio: 'Déjà Segundo d’Efran sur le dernier projet Cayo Perico. Bras droit du Jefe : organisation interne, encadrement des membres, relais sur le terrain.',
   },
-  empty(), empty(), empty(), empty(), empty(), empty(),
-  empty(), empty(), empty(), empty(), empty(), empty(),
-  empty(), empty(), empty(), empty(), empty(), empty(),
+  { name: 'myvcz', rank: 'Miembro', role: 'Mejan Azmaja', branch: '', bio: '' },
+  { name: 'adshoot62x', rank: 'Miembro', role: 'Julian Ramirez', branch: '', bio: '' },
+  { name: '.xhubi.', rank: 'Miembro', role: 'Noa Alvarez', branch: '', bio: '' },
+  { name: 'Alessio.io_79', rank: 'Miembro', role: 'Raúl Suárez', branch: '', bio: '' },
+  { name: 'sosolafaille', rank: 'Miembro', role: 'Xiomaja Azmaja', branch: '', bio: '' },
+  { name: 'Zarkyoomgl', rank: 'Miembro', role: 'Salvador Rodriguez', branch: '', bio: '' },
+  { name: 'Skullyv5', rank: 'Miembro', role: 'Skully Alejandro Valdés Cardenas', branch: '', bio: '' },
+  { name: 'Tazz07', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'RmZ_Z', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'Maxence2512', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'Kiyatsune', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'djena_nord_gt', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'hkvxf', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'tao.torres', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'nioxxx0572', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'gabzerr22', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'lenny0907', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'clubbaba', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'cheriedarlingg', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
 ].map(Object.freeze));
 
 // Catégories de véhicules (onglets de la section Véhicules).
