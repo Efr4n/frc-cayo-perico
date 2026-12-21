@@ -595,6 +595,8 @@ html.js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(28px); }
 .brand--foot .brand__name { font-size: 20px; }
 .footer__note { font-size: 13.5px; color: var(--mute); max-width: 68ch; }
 .footer__meta { color: var(--mute); font-size: 11px; }
+.footer__credit { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; font: 500 11.5px/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.footer__credit span { color: var(--gold); }
 
 /* =====================================================================
    Adaptatif
