@@ -3,7 +3,7 @@
  * Aucune injection de HTML, aucune évaluation de code, aucune ressource externe :
  * tout le contenu dynamique passe par textContent / createElement.
  */
-import { CONFIG, BRANCHES, MEMBERS, VEHICLE_CATEGORIES, VEHICLES, VEHICLE_ZONES } from './data.js?v=2238431a52';
+import { CONFIG, BRANCHES, MEMBERS, VEHICLE_CATEGORIES, VEHICLES, VEHICLE_ZONES } from './data.js?v=397205f903';
 
 
 const doc = document.documentElement;
