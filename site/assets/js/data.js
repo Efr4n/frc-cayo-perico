@@ -65,7 +65,7 @@ export const MEMBERS = Object.freeze([
   { name: 'Skullyv5', gameId: '183786', rank: 'Soldado', role: 'Skully Alejandro Valdés Cardenas', branch: '', bio: '' },
   { name: 'RmZ_Z', gameId: '203223', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
   { name: 'Kiyatsune', gameId: '216001', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'djena_nord_gt', gameId: '', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'djena_nord_gt', gameId: '187663', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
   { name: 'tao.torres', gameId: '', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
   { name: 'nioxxx0572', gameId: '296891', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
   { name: 'gabzerr22', gameId: '296742', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
