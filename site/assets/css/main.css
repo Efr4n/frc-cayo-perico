@@ -769,6 +769,12 @@ html.js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(28px); }
   .vcard:hover, .vcard:hover .vcard__img { transform: none; }
 }
 
+
+/* ---------- Membres : ID en jeu ---------- */
+.member__gid { font: 500 11px/1.4 var(--f-mono); letter-spacing: .1em; color: var(--gold); }
+.member__gid--none { color: var(--mute); }
+.sheet__meta { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 8px; }
+
 /* ---------- Impression ---------- */
 @media print {
   body > * { display: none !important; }

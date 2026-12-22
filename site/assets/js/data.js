@@ -10,7 +10,7 @@ export const CONFIG = Object.freeze({
   // Date de réponse du staff (AAAA-MM-JJ), utilisée pour le compte à rebours.
   responseDate: '2026-12-27',
   // Nombre d'emplacements membres affichés.
-  memberSlots: 21,
+  memberSlots: 23,
 });
 
 // Branches de l'organisation (utilisées par les filtres de la section Membres).
@@ -22,7 +22,8 @@ export const BRANCHES = Object.freeze({
 });
 
 /*
- * MEMBRES — 21 emplacements.
+ * MEMBRES
+ * gameId : ID en jeu ('' si pas encore attribué) — 21 emplacements.
  * name   : pseudo du personnage
  * rank   : rang (ex. Capitán, Teniente, Soldado, Novato…)
  * role   : poste précis (ex. Ministro del Interior, Comandante de la Guardia…)
@@ -35,6 +36,7 @@ const empty = () => ({ name: '', rank: '', role: '', branch: '', bio: '' });
 export const MEMBERS = Object.freeze([
   {
     name: 'Efran',
+    gameId: '99966',
     rank: 'El Jefe',
     role: 'Amadeo Alvarez',
     branch: 'direccion',
@@ -42,30 +44,33 @@ export const MEMBERS = Object.freeze([
   },
   {
     name: 'Smoke',
+    gameId: '65516',
     rank: 'El Segundo',
     role: 'Salazar Rodriguez',
     branch: 'direccion',
     bio: 'Déjà Segundo d’Efran sur le dernier projet Cayo Perico. Bras droit du Jefe : organisation interne, encadrement des membres, relais sur le terrain.',
   },
-  { name: 'myvcz', rank: 'Miembro', role: 'Mejan Azmaja', branch: '', bio: '' },
-  { name: 'adshoot62x', rank: 'Miembro', role: 'Julian Ramirez', branch: '', bio: '' },
-  { name: '.xhubi.', rank: 'Miembro', role: 'Noa Alvarez', branch: '', bio: '' },
-  { name: 'Alessio.io_79', rank: 'Miembro', role: 'Raúl Suárez', branch: '', bio: '' },
-  { name: 'sosolafaille', rank: 'Miembro', role: 'Xiomaja Azmaja', branch: '', bio: '' },
-  { name: 'Zarkyoomgl', rank: 'Miembro', role: 'Salvador Rodriguez', branch: '', bio: '' },
-  { name: 'Skullyv5', rank: 'Miembro', role: 'Skully Alejandro Valdés Cardenas', branch: '', bio: '' },
-  { name: 'Tazz07', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'RmZ_Z', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'Maxence2512', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'Kiyatsune', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'djena_nord_gt', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'hkvxf', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'tao.torres', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'nioxxx0572', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'gabzerr22', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'lenny0907', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'clubbaba', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'cheriedarlingg', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'myvcz', gameId: '205663', rank: 'Miembro', role: 'Mejan Azmaja', branch: '', bio: '' },
+  { name: 'adshoot62x', gameId: '', rank: 'Miembro', role: 'Julian Ramirez', branch: '', bio: '' },
+  { name: '.xhubi.', gameId: '144429', rank: 'Miembro', role: 'Noa Alvarez', branch: '', bio: '' },
+  { name: 'Alessio.io_79', gameId: '232375', rank: 'Miembro', role: 'Raúl Suárez', branch: '', bio: '' },
+  { name: 'sosolafaille', gameId: '318769', rank: 'Miembro', role: 'Xiomaja Azmaja', branch: '', bio: '' },
+  { name: 'Zarkyoomgl', gameId: '67117', rank: 'Miembro', role: 'Salvador Rodriguez', branch: '', bio: '' },
+  { name: 'Skullyv5', gameId: '183786', rank: 'Miembro', role: 'Skully Alejandro Valdés Cardenas', branch: '', bio: '' },
+  { name: 'Tazz07', gameId: '315236', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'RmZ_Z', gameId: '203223', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'Maxence2512', gameId: '', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'Kiyatsune', gameId: '216001', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'djena_nord_gt', gameId: '', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'hkvxf', gameId: '52596', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'tao.torres', gameId: '', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'nioxxx0572', gameId: '296891', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'gabzerr22', gameId: '296742', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'lenny0907', gameId: '10488', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'clubbaba', gameId: '312088', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'cheriedarlingg', gameId: '259621', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'viriah', gameId: '163161', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'msant4naa', gameId: '109697', rank: 'Miembro', role: 'Nom RP à compléter', branch: '', bio: '' },
 ].map(Object.freeze));
 
 // Catégories de véhicules (onglets de la section Véhicules).

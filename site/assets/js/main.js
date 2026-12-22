@@ -3,7 +3,7 @@
  * Aucune injection de HTML, aucune évaluation de code, aucune ressource externe :
  * tout le contenu dynamique passe par textContent / createElement.
  */
-import { CONFIG, BRANCHES, MEMBERS, VEHICLE_CATEGORIES, VEHICLES, VEHICLE_ZONES } from './data.js?v=2b10ae082c';
+import { CONFIG, BRANCHES, MEMBERS, VEHICLE_CATEGORIES, VEHICLES, VEHICLE_ZONES } from './data.js?v=b229172ea7';
 
 
 const doc = document.documentElement;
@@ -305,7 +305,7 @@ function initMembers() {
   const live = $('[data-members-live]');
 
   const slots = MEMBERS.slice(0, CONFIG.memberSlots);
-  while (slots.length < CONFIG.memberSlots) slots.push({ name: '', rank: '', role: '', branch: '', bio: '' });
+  while (slots.length < CONFIG.memberSlots) slots.push({ name: '', gameId: '', rank: '', role: '', branch: '', bio: '' });
   const filled = slots.filter((m) => m.name.trim()).length;
   if (count) count.textContent = `${filled} / ${slots.length}`;
 
@@ -320,6 +320,7 @@ function initMembers() {
       el('span', { className: 'member__num', text: `N.º ${num}` }),
       el('span', { className: 'member__name', text: isEmpty ? 'Emplacement libre' : m.name }),
       el('span', { className: 'member__rank', text: isEmpty ? 'À attribuer' : [m.rank, branch].filter(Boolean).join(' · ') }),
+      el('span', { className: `member__gid${m.gameId ? '' : ' member__gid--none'}`, text: isEmpty ? '' : `ID en jeu · ${m.gameId || 'à venir'}` }),
       el('span', { className: 'member__seal', attrs: { 'aria-hidden': 'true' }, text: isEmpty ? '' : 'FRC' }),
     ]);
     btn.addEventListener('click', () => {
@@ -327,6 +328,7 @@ function initMembers() {
       $('[data-m-name]', dialog).textContent = isEmpty ? 'Emplacement libre' : m.name;
       $('[data-m-rank]', dialog).textContent = isEmpty ? 'À attribuer' : [m.rank, m.role].filter(Boolean).join(' — ');
       $('[data-m-branch]', dialog).textContent = branch || 'Non attribuée';
+      $('[data-m-gid]', dialog).textContent = m.gameId || 'À venir';
       $('[data-m-bio]', dialog).textContent = isEmpty
         ? 'Ce dossier sera complété avec le personnage, son rang et son histoire.'
         : (m.bio || '—');
