@@ -1,0 +1,31 @@
+name: Vérifier le site
+
+# La mise en ligne est faite par Cloudflare. Ce workflow ne fait que contrôler, en lecture seule.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifier-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    name: Sécurité et cohérence
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Syntaxe JavaScript
+        run: for f in site/assets/js/*.js; do node --input-type=module --check < "$f"; done
+      - name: Contrôles de sécurité et de données
+        run: python3 outils/verifier.py
+      - name: Le site publié correspond à sa source
+        run: python3 outils/construire.py && git diff --exit-code -- site

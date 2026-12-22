@@ -8,3 +8,5 @@ node_modules/
 *.key
 .vscode/
 .idea/
+.wrangler/
+__pycache__/

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="color-scheme" content="dark">
@@ -13,12 +13,21 @@
 <meta property="og:title" content="FRC — Fuerza Revolucionaria Cubana">
 <meta property="og:description" content="Dossier de candidature · Cayo Perico · RedSide">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Dossier FRC">
+<meta property="og:url" content="https://frc-cayo-perico.efr4n.workers.dev/">
+<meta property="og:image" content="https://frc-cayo-perico.efr4n.workers.dev/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fuerza Revolucionaria Cubana, dossier Cayo Perico">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=50c3719385">
-<script type="module" src="assets/js/main.js?v=c54ddba748"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=5ce8848f55">
+<link rel="modulepreload" href="assets/js/data.js?v=0abfd51586">
+<script type="module" src="assets/js/main.js?v=748341bfca"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -69,6 +78,10 @@
   </div>
 </dialog>
 
+<nav class="rail" data-rail aria-hidden="true"></nav>
+
+<noscript><p class="nojs">JavaScript est désactivé : les membres, les véhicules et les filtres ne s’affichent pas.</p></noscript>
+
 <main id="top">
 
 <!-- ============================ HERO ============================ -->
@@ -91,7 +104,7 @@
       <p class="hero__motto"><span lang="es">« La isla no se posee. Se gobierna, se defiende, se vive. »</span><span class="hero__tr">L’île ne se possède pas. Elle se gouverne, se défend, se vit.</span></p>
       <div class="hero__cta">
         <a class="btn btn--gold" href="#frc">Ouvrir le dossier <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost" href="#miembros">Les 24 membres</a>
+        <a class="btn btn--ghost" href="#miembros">Les <span data-total>24</span> membres</a>
       </div>
     </div>
   </div>
@@ -110,10 +123,28 @@
 <!-- ============================ CHIFFRES ============================ -->
 <section class="stats" aria-label="Le FRC en chiffres">
   <ul class="stats__list wrap">
-    <li data-reveal><strong data-count="24">24</strong><span>membres engagés</span></li>
+    <li data-reveal><strong data-count="24" data-count-total>24</strong><span>membres engagés</span></li>
     <li data-reveal><strong data-count="2">2</strong><span>projets Cayo déjà dirigés par le Jefe</span></li>
     <li data-reveal><strong data-count="4">4</strong><span>structures légales : Gobierno, Guardia, LTD &amp; mécano</span></li>
   </ul>
+</section>
+
+<!-- ============================ EN BREF ============================ -->
+<section class="brief" id="resumen" aria-labelledby="brief-t">
+  <div class="wrap brief__grid">
+    <header class="brief__head" data-reveal>
+      <h2 class="display" id="brief-t">L’essentiel <em>en une minute.</em></h2>
+      <p class="chead__sub">Six réponses, et le chapitre à ouvrir pour aller plus loin.</p>
+    </header>
+    <ol class="brief__list">
+      <li data-reveal><a href="#frc"><h3>Qui&nbsp;?</h3><p>Un cartel cubain de <span data-total>24</span> membres, avec une hiérarchie en six rangs et un accent cubain permanent.</p><span class="brief__go">Le FRC <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li data-reveal><a href="#direccion"><h3>Pourquoi nous&nbsp;?</h3><p>Efran a déjà dirigé deux projets Cayo Perico. Smoke était son Segundo sur le dernier.</p><span class="brief__go">La direction <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li data-reveal><a href="#gobierno"><h3>Quel légal&nbsp;?</h3><p>Un Gouvernement et une Guardia joués en RP pur et dur, un LTD et un mécano ouverts aux civils.</p><span class="brief__go">Le légal <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li data-reveal><a href="#operaciones"><h3>Quel illégal&nbsp;?</h3><p>Six pôles, de la production au renseignement. Chaque opération implique d’autres joueurs.</p><span class="brief__go">Operaciones <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li data-reveal><a href="#escenas"><h3>Quoi pour la ville&nbsp;?</h3><p>Neuf scènes déjà écrites : investiture, visas refusés, convois, fêtes, prisonniers.</p><span class="brief__go">Les scènes <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li data-reveal><a href="#vision"><h3>Combien de temps&nbsp;?</h3><p>Trois phases, des premières semaines à plus de six mois.</p><span class="brief__go">La vision <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+    </ol>
+  </div>
 </section>
 
 <!-- ============================ I. LE FRC ============================ -->
@@ -242,59 +273,59 @@
     </header>
     <div class="org" data-tabs>
       <div class="org__chart" role="tablist" aria-label="Rangs du FRC" aria-orientation="vertical">
-        <div class="org__row"><button class="org__node org__node--jefe" role="tab" id="t-jefe" aria-controls="p-jefe" aria-selected="true" type="button"><span class="mono">Rang 1</span>El Jefe</button></div>
-        <div class="org__row"><button class="org__node" role="tab" id="t-segundo" aria-controls="p-segundo" aria-selected="false" type="button"><span class="mono">Rang 2</span>El Segundo</button></div>
+        <div class="org__row"><button class="org__node org__node--jefe" role="tab" id="t-jefe" aria-controls="p-jefe" aria-selected="true" type="button"><span class="mono">Rang 1</span>El Jefe<span class="org__holder" data-holder="El Jefe"></span></button></div>
+        <div class="org__row"><button class="org__node" role="tab" id="t-segundo" aria-controls="p-segundo" aria-selected="false" type="button"><span class="mono">Rang 2</span>El Segundo<span class="org__holder" data-holder="El Segundo"></span></button></div>
         <div class="org__row org__row--3">
-          <button class="org__node" role="tab" id="t-cap-gob" aria-controls="p-cap-gob" aria-selected="false" type="button"><span class="mono">Rang 3</span>Capitán · Gobierno</button>
-          <button class="org__node" role="tab" id="t-cap-gua" aria-controls="p-cap-gua" aria-selected="false" type="button"><span class="mono">Rang 3</span>Capitán · Guardia</button>
-          <button class="org__node" role="tab" id="t-cap-ope" aria-controls="p-cap-ope" aria-selected="false" type="button"><span class="mono">Rang 3</span>Capitán · Operaciones</button>
+          <button class="org__node" role="tab" id="t-cap-gob" aria-controls="p-cap-gob" aria-selected="false" type="button"><span class="mono">Rang 3</span>Capitán · Gobierno<span class="org__holder" data-holder="Capitán:gobierno"></span></button>
+          <button class="org__node" role="tab" id="t-cap-gua" aria-controls="p-cap-gua" aria-selected="false" type="button"><span class="mono">Rang 3</span>Capitán · Guardia<span class="org__holder" data-holder="Capitán:guardia"></span></button>
+          <button class="org__node" role="tab" id="t-cap-ope" aria-controls="p-cap-ope" aria-selected="false" type="button"><span class="mono">Rang 3</span>Capitán · Operaciones<span class="org__holder" data-holder="Capitán:operaciones"></span></button>
         </div>
-        <div class="org__row"><button class="org__node" role="tab" id="t-tenientes" aria-controls="p-tenientes" aria-selected="false" type="button"><span class="mono">Rang 4</span>Tenientes</button></div>
+        <div class="org__row"><button class="org__node" role="tab" id="t-tenientes" aria-controls="p-tenientes" aria-selected="false" type="button"><span class="mono">Rang 4</span>Tenientes<span class="org__holder" data-holder="Teniente"></span></button></div>
         <div class="org__row org__row--2">
-          <button class="org__node" role="tab" id="t-soldados" aria-controls="p-soldados" aria-selected="false" type="button"><span class="mono">Rang 5</span>Soldados</button>
+          <button class="org__node" role="tab" id="t-soldados" aria-controls="p-soldados" aria-selected="false" type="button"><span class="mono">Rang 5</span>Soldados<span class="org__holder" data-holder="Soldado"></span></button>
           <button class="org__node" role="tab" id="t-novatos" aria-controls="p-novatos" aria-selected="false" type="button"><span class="mono">Rang 6</span>Novatos</button>
         </div>
       </div>
       <div class="org__panels">
-        <article class="org__panel" role="tabpanel" id="p-jefe" aria-labelledby="t-jefe" tabindex="0">
+        <div class="org__panel" role="tabpanel" id="p-jefe" aria-labelledby="t-jefe" tabindex="0">
           <p class="kicker">Rang 1 · Direction</p><h3>El Jefe</h3>
           <p>Le chef de la Fuerza. Il fixe la vision, tranche les décisions majeures, mène la diplomatie avec les autres organisations et reste l’interlocuteur du staff.</p>
-          <p class="org__who"><span class="mono">Occupé par</span> Efran · Amadeo Alvarez</p>
-        </article>
-        <article class="org__panel" role="tabpanel" id="p-segundo" aria-labelledby="t-segundo" tabindex="0" hidden>
+          <p class="org__who"><span class="mono">Occupé par</span> <span data-holder="El Jefe" data-holder-full>Efran · Amadeo Alvarez</span></p>
+        </div>
+        <div class="org__panel" role="tabpanel" id="p-segundo" aria-labelledby="t-segundo" tabindex="0" hidden>
           <p class="kicker">Rang 2 · Direction</p><h3>El Segundo</h3>
           <p>Le bras droit du Jefe. Il fait tourner l’organisation au quotidien, encadre les capitaines et remplace le Jefe en son absence.</p>
-          <p class="org__who"><span class="mono">Occupé par</span> Smoke · Salazar Rodriguez</p>
-        </article>
-        <article class="org__panel" role="tabpanel" id="p-cap-gob" aria-labelledby="t-cap-gob" tabindex="0" hidden>
+          <p class="org__who"><span class="mono">Occupé par</span> <span data-holder="El Segundo" data-holder-full>Smoke · Salazar Rodriguez</span></p>
+        </div>
+        <div class="org__panel" role="tabpanel" id="p-cap-gob" aria-labelledby="t-cap-gob" tabindex="0" hidden>
           <p class="kicker">Rang 3 · Branche légale</p><h3>Capitán del Gobierno</h3>
           <p>Responsable de la façade politique : administration de l’île, visas, relations avec la ville, événements officiels. Il fait du Gouvernement un vrai lieu de RP.</p>
-          <p class="org__who"><span class="mono">Occupé par</span> hkvxf</p>
-        </article>
-        <article class="org__panel" role="tabpanel" id="p-cap-gua" aria-labelledby="t-cap-gua" tabindex="0" hidden>
+          <p class="org__who"><span class="mono">Occupé par</span> <span data-holder="Capitán:gobierno" data-holder-full>hkvxf</span></p>
+        </div>
+        <div class="org__panel" role="tabpanel" id="p-cap-gua" aria-labelledby="t-cap-gua" tabindex="0" hidden>
           <p class="kicker">Rang 3 · Branche armée</p><h3>Capitán de la Guardia</h3>
           <p>Commande la Guardia : sécurité du territoire, contrôles aux points d’entrée, patrouilles, entraînements et réponse armée dans le respect des règles du serveur.</p>
-          <p class="org__who"><span class="mono">Occupé par</span> Tazz07 · Miguel</p>
-        </article>
-        <article class="org__panel" role="tabpanel" id="p-cap-ope" aria-labelledby="t-cap-ope" tabindex="0" hidden>
+          <p class="org__who"><span class="mono">Occupé par</span> <span data-holder="Capitán:guardia" data-holder-full>Tazz07 · Miguel</span></p>
+        </div>
+        <div class="org__panel" role="tabpanel" id="p-cap-ope" aria-labelledby="t-cap-ope" tabindex="0" hidden>
           <p class="kicker">Rang 3 · Branche illégale</p><h3>Capitán de Operaciones</h3>
           <p>Pilote la face cachée : production, logistique, contrats avec la ville et renseignement. Il s’assure que chaque opération génère des scènes.</p>
-          <p class="org__who"><span class="mono">Occupé par</span> lenny0907</p>
-        </article>
-        <article class="org__panel" role="tabpanel" id="p-tenientes" aria-labelledby="t-tenientes" tabindex="0" hidden>
+          <p class="org__who"><span class="mono">Occupé par</span> <span data-holder="Capitán:operaciones" data-holder-full>lenny0907</span></p>
+        </div>
+        <div class="org__panel" role="tabpanel" id="p-tenientes" aria-labelledby="t-tenientes" tabindex="0" hidden>
           <p class="kicker">Rang 4 · Encadrement</p><h3>Tenientes</h3>
           <p>Les cadres de terrain. Ils mènent les équipes, organisent les convois et les patrouilles et forment les nouveaux.</p>
-          <p class="org__who"><span class="mono">Occupé par</span> clubbaba · Maxence2512 · sakzow</p>
-        </article>
-        <article class="org__panel" role="tabpanel" id="p-soldados" aria-labelledby="t-soldados" tabindex="0" hidden>
+          <p class="org__who"><span class="mono">Occupé par</span> <span data-holder="Teniente" data-holder-full>clubbaba · Maxence2512 · sakzow</span></p>
+        </div>
+        <div class="org__panel" role="tabpanel" id="p-soldados" aria-labelledby="t-soldados" tabindex="0" hidden>
           <p class="kicker">Rang 5 · Membres</p><h3>Soldados</h3>
           <p>Le cœur de la Fuerza. Ils font vivre l’île au quotidien, dans la branche qui leur est confiée.</p>
-          <p class="org__who"><span class="mono">Effectif</span> 16 soldados</p>
-        </article>
-        <article class="org__panel" role="tabpanel" id="p-novatos" aria-labelledby="t-novatos" tabindex="0" hidden>
+          <p class="org__who"><span class="mono">Effectif</span> <span data-holder="Soldado" data-holder-full>16 soldados</span></p>
+        </div>
+        <div class="org__panel" role="tabpanel" id="p-novatos" aria-labelledby="t-novatos" tabindex="0" hidden>
           <p class="kicker">Rang 6 · Recrues</p><h3>Novatos</h3>
           <p>Les recrues à l’essai. Elles apprennent l’accent, le lore et le code avant d’être intégrées. Le recrutement se joue en RP.</p>
-        </article>
+        </div>
       </div>
     </div>
   </div>
@@ -319,7 +350,7 @@
       </div>
       <div class="phases__panel" role="tabpanel" id="p-ph1" aria-labelledby="t-ph1" tabindex="0">
         <div><h3>Reprendre l’île et poser les règles</h3>
-          <ul class="ticks"><li>Prise en main de Cayo Perico et de ses points d’entrée.</li><li>Mise en place du Gouvernement et de la Guardia, postes attribués.</li><li>Ouverture du LTD et du mécano, avec leurs premiers employés.</li><li>Intégration des 24 membres : fiches personnages, accent, lore, code.</li><li>Scène d’ouverture : l’investiture publique du nouveau pouvoir.</li></ul></div>
+          <ul class="ticks"><li>Prise en main de Cayo Perico et de ses points d’entrée.</li><li>Mise en place du Gouvernement et de la Guardia, postes attribués.</li><li>Ouverture du LTD et du mécano, avec leurs premiers employés.</li><li>Intégration des <span data-total>24</span> membres : fiches personnages, accent, lore, code.</li><li>Scène d’ouverture : l’investiture publique du nouveau pouvoir.</li></ul></div>
         <aside class="city"><p class="kicker">Pour la ville</p><p>Une île de nouveau ouverte, avec des règles d’accès claires et des interlocuteurs identifiés.</p></aside>
       </div>
       <div class="phases__panel" role="tabpanel" id="p-ph2" aria-labelledby="t-ph2" tabindex="0" hidden>
@@ -584,17 +615,21 @@
         <p class="kicker">Capítulo XII · Membres</p>
         <h2 class="display">La <em>familia.</em></h2>
       </div>
-      <p class="members__count"><span class="mono">Dossiers attribués</span><strong data-members-count>24 / 24</strong></p>
+      <p class="members__count"><span class="mono">Membres</span><strong data-total>24</strong></p>
     </header>
-    <div class="filters" role="group" aria-label="Filtrer les membres par branche">
-      <button type="button" data-member-filter="all" aria-pressed="true">Tous</button>
-      <button type="button" data-member-filter="direccion" aria-pressed="false">Dirección</button>
-      <button type="button" data-member-filter="gobierno" aria-pressed="false">Gobierno</button>
-      <button type="button" data-member-filter="guardia" aria-pressed="false">Guardia</button>
-      <button type="button" data-member-filter="operaciones" aria-pressed="false">Operaciones</button>
+    <div class="mtools">
+      <div class="filters" role="group" aria-label="Filtrer les membres par rang">
+        <button type="button" data-member-filter="all" aria-pressed="true">Tous</button>
+        <button type="button" data-member-filter="direccion" aria-pressed="false">Dirección</button>
+        <button type="button" data-member-filter="capitan" aria-pressed="false">Capitanes</button>
+        <button type="button" data-member-filter="teniente" aria-pressed="false">Tenientes</button>
+        <button type="button" data-member-filter="soldado" aria-pressed="false">Soldados</button>
+      </div>
+      <label class="msearch"><span class="visually-hidden">Chercher un membre</span><input type="search" data-member-search placeholder="Pseudo, nom RP ou ID" autocomplete="off" spellcheck="false" maxlength="40"></label>
     </div>
     <p class="visually-hidden" aria-live="polite" data-members-live></p>
     <ul class="mgrid" data-members></ul>
+    <p class="mnone" data-members-none hidden>Aucun membre ne correspond. Essayez un autre pseudo ou un autre ID.</p>
   </div>
 </section>
 
@@ -604,8 +639,12 @@
     <p class="mono sheet__num" data-m-num></p>
     <h3 class="sheet__name" id="member-name" data-m-name></h3>
     <p class="sheet__rank" data-m-rank></p>
-    <dl class="sheet__meta"><dt class="mono">ID en jeu</dt><dd data-m-gid></dd><dt class="mono">Branche</dt><dd data-m-branch></dd></dl>
-    <p class="sheet__bio" data-m-bio></p>
+    <dl class="sheet__meta"><dt>Nom RP</dt><dd data-m-rp></dd><dt>ID en jeu</dt><dd data-m-gid></dd></dl>
+    <p class="sheet__bio" data-m-bio hidden></p>
+    <div class="sheet__nav">
+      <button class="icon-btn" type="button" data-m-prev aria-label="Membre précédent"><svg class="flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="icon-btn" type="button" data-m-next aria-label="Membre suivant"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
     <p class="sheet__stamp" aria-hidden="true">FRC</p>
   </div>
 </dialog>

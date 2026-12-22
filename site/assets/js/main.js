@@ -3,7 +3,7 @@
  * Aucune injection de HTML, aucune évaluation de code, aucune ressource externe :
  * tout le contenu dynamique passe par textContent / createElement.
  */
-import { CONFIG, BRANCHES, MEMBERS, VEHICLE_CATEGORIES, VEHICLES, VEHICLE_ZONES } from './data.js?v=0f0e69de3d';
+import { CONFIG, BRANCHES, MEMBERS, VEHICLE_CATEGORIES, VEHICLES, VEHICLE_ZONES } from './data.js?v=0abfd51586';
 
 
 const doc = document.documentElement;
@@ -62,8 +62,21 @@ function initReveal() {
 function initHeader() {
   const bar = $('.topbar');
   const label = $('[data-current-chapter]');
+  const rail = $('[data-rail]');
   const chapters = $$('[data-chapter]');
+
+  // Repères de chapitres à droite (grand écran). Doublon visuel du sommaire,
+  // donc masqué aux lecteurs d'écran et hors de l'ordre de tabulation.
+  if (rail) {
+    for (const c of chapters) {
+      rail.append(el('a', { attrs: { href: `#${c.id}`, tabindex: '-1', 'data-nav-link': true } }, [
+        el('span', { text: c.dataset.chapter.split(' — ')[1] || c.dataset.chapter }),
+      ]));
+    }
+  }
+  const links = $$('[data-nav-link]');
   let ticking = false;
+  let shown = null;
 
   const update = () => {
     ticking = false;
@@ -75,13 +88,14 @@ function initHeader() {
     let current = null;
     const line = window.innerHeight * 0.35;
     for (const c of chapters) if (c.getBoundingClientRect().top <= line) current = c;
-    const text = current ? current.dataset.chapter : 'Expediente';
-    if (label && label.textContent !== text) label.textContent = text;
-    $$('[data-nav-link]').forEach((a) => {
-      const on = current && a.getAttribute('href') === `#${current.id}`;
-      if (on) a.setAttribute('aria-current', 'true');
+    if (shown === current) return;
+    shown = current;
+    if (label) label.textContent = current ? current.dataset.chapter : 'Expediente';
+    if (rail) rail.classList.toggle('is-on', Boolean(current));
+    for (const a of links) {
+      if (current && a.getAttribute('href') === `#${current.id}`) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
-    });
+    }
   };
   window.addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
@@ -154,7 +168,11 @@ function initHero() {
   toggle.addEventListener('click', () => { paused = !paused; syncToggle(); start(); });
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 
-  show(0); syncToggle(); start();
+  show(0); syncToggle();
+  // Les photos suivantes ne se téléchargent qu'une fois la page affichée.
+  const ready = () => { root.classList.add('is-ready'); start(); };
+  if (document.readyState === 'complete') ready();
+  else window.addEventListener('load', ready, { once: true });
 }
 
 /* ------------------------------------------------------------------ */
@@ -295,62 +313,96 @@ function initSceneFilters() {
 /* ------------------------------------------------------------------ */
 /* Membres                                                             */
 /* ------------------------------------------------------------------ */
+/** Clé de rang simple : 'Capitán' -> 'capitan', El Jefe et El Segundo -> 'direccion'. */
+const plain = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const rankKey = (m) => (m.branch === 'direccion' ? 'direccion' : plain(m.rank));
+
+/** Totaux et titulaires calculés depuis data.js : une seule source pour tout le site. */
+function initRoster() {
+  const total = String(MEMBERS.length);
+  $$('[data-total]').forEach((n) => { n.textContent = total; });
+  $$('[data-count-total]').forEach((n) => { n.dataset.count = total; n.textContent = total; });
+  $$('[data-holder]').forEach((n) => {
+    const [rank, branch] = n.dataset.holder.split(':');
+    const list = MEMBERS.filter((m) => m.rank === rank && (!branch || m.branch === branch));
+    const full = 'holderFull' in n.dataset;
+    if (list.length > 6) n.textContent = `${list.length} ${rank.toLowerCase()}s`;
+    else if (!list.length) n.textContent = 'À attribuer';
+    else n.textContent = list.map((m) => (full && list.length === 1 && m.rp ? `${m.name} · ${m.rp}` : m.name)).join(full ? ' · ' : ', ');
+  });
+}
+
 function initMembers() {
   const grid = $('[data-members]');
   if (!grid) return;
   const dialog = $('#member');
   wireDialog(dialog);
   const filters = $$('[data-member-filter]');
-  const count = $('[data-members-count]');
+  const search = $('[data-member-search]');
+  const none = $('[data-members-none]');
   const live = $('[data-members-live]');
+  const rankLine = (m) => [m.rank, m.branch === 'direccion' ? '' : BRANCHES[m.branch]].filter(Boolean).join(' · ');
+  let filter = 'all';
+  let current = 0;
 
-  const slots = MEMBERS.slice(0, CONFIG.memberSlots);
-  while (slots.length < CONFIG.memberSlots) slots.push({ name: '', gameId: '', rank: '', role: '', branch: '', bio: '' });
-  const filled = slots.filter((m) => m.name.trim()).length;
-  if (count) count.textContent = `${filled} / ${slots.length}`;
+  const fill = (i) => {
+    current = i;
+    const m = MEMBERS[i];
+    $('[data-m-num]', dialog).textContent = `Expediente N.º ${pad2(i + 1)}`;
+    $('[data-m-name]', dialog).textContent = m.name;
+    $('[data-m-rank]', dialog).textContent = rankLine(m);
+    $('[data-m-rp]', dialog).textContent = m.rp || 'À venir';
+    $('[data-m-gid]', dialog).textContent = m.gameId || 'À venir';
+    const bio = $('[data-m-bio]', dialog);
+    bio.textContent = m.bio;
+    bio.hidden = !m.bio;
+  };
 
-  const cards = slots.map((m, i) => {
-    const num = pad2(i + 1);
-    const isEmpty = !m.name.trim();
-    const branch = BRANCHES[m.branch] || '';
+  const cards = MEMBERS.map((m, i) => {
     const btn = el('button', {
-      className: `member${isEmpty ? ' member--empty' : ''}`,
-      attrs: { type: 'button', 'data-branch': m.branch || 'none', 'aria-haspopup': 'dialog' },
+      className: `member member--${rankKey(m)}`,
+      attrs: { type: 'button', 'aria-haspopup': 'dialog' },
     }, [
-      el('span', { className: 'member__num', text: `N.º ${num}` }),
-      el('span', { className: 'member__name', text: isEmpty ? 'Emplacement libre' : m.name }),
-      el('span', { className: 'member__rank', text: isEmpty ? 'À attribuer' : [m.rank, branch].filter(Boolean).join(' · ') }),
-      el('span', { className: `member__gid${m.gameId ? '' : ' member__gid--none'}`, text: isEmpty ? '' : `ID en jeu · ${m.gameId || 'à venir'}` }),
-      el('span', { className: 'member__seal', attrs: { 'aria-hidden': 'true' }, text: isEmpty ? '' : 'FRC' }),
+      el('span', { className: 'member__rank', text: rankLine(m) }),
+      el('span', { className: 'member__name', text: m.name }),
+      el('span', { className: `member__rp${m.rp ? '' : ' is-none'}`, text: m.rp || 'Nom RP à venir' }),
+      el('span', { className: `member__gid${m.gameId ? '' : ' is-none'}`, text: m.gameId ? `ID ${m.gameId}` : 'ID à venir' }),
     ]);
-    btn.addEventListener('click', () => {
-      $('[data-m-num]', dialog).textContent = `Expediente N.º ${num}`;
-      $('[data-m-name]', dialog).textContent = isEmpty ? 'Emplacement libre' : m.name;
-      $('[data-m-rank]', dialog).textContent = isEmpty ? 'À attribuer' : [m.rank, m.role].filter(Boolean).join(' — ');
-      $('[data-m-branch]', dialog).textContent = branch || 'Non attribuée';
-      $('[data-m-gid]', dialog).textContent = m.gameId || 'À venir';
-      $('[data-m-bio]', dialog).textContent = isEmpty
-        ? 'Ce dossier sera complété avec le personnage, son rang et son histoire.'
-        : (m.bio || '—');
-      dialog.classList.toggle('is-empty', isEmpty);
-      openDialog(dialog, btn);
-    });
-    grid.append(el('li', {}, [btn]));
-    return btn;
+    btn.addEventListener('click', () => { fill(i); openDialog(dialog, btn); });
+    const li = el('li', {}, [btn]);
+    grid.append(li);
+    return { li, btn, key: rankKey(m), text: plain(`${m.name} ${m.rp} ${m.gameId}`) };
   });
 
-  const apply = (f) => {
+  const apply = () => {
+    const q = plain(search ? search.value.trim() : '');
     let n = 0;
-    cards.forEach((c) => {
-      const show = f === 'all' || c.dataset.branch === f;
-      c.parentElement.hidden = !show;
+    for (const c of cards) {
+      const show = (filter === 'all' || c.key === filter) && c.text.includes(q);
+      c.li.hidden = !show;
       if (show) n += 1;
-    });
-    filters.forEach((b) => b.setAttribute('aria-pressed', b.dataset.memberFilter === f ? 'true' : 'false'));
-    if (live) live.textContent = `${n} dossier${n > 1 ? 's' : ''} affiché${n > 1 ? 's' : ''}`;
+    }
+    filters.forEach((b) => b.setAttribute('aria-pressed', b.dataset.memberFilter === filter ? 'true' : 'false'));
+    none.hidden = n > 0;
+    live.textContent = `${n} membre${n > 1 ? 's' : ''} affiché${n > 1 ? 's' : ''}`;
   };
-  filters.forEach((b) => b.addEventListener('click', () => apply(b.dataset.memberFilter)));
-  apply('all');
+  filters.forEach((b) => b.addEventListener('click', () => { filter = b.dataset.memberFilter; apply(); }));
+  if (search) search.addEventListener('input', apply);
+
+  // Précédent / suivant parmi les membres affichés.
+  const step = (d) => {
+    const seen = cards.map((c, i) => (c.li.hidden ? -1 : i)).filter((i) => i >= 0);
+    const next = seen[(seen.indexOf(current) + d + seen.length) % seen.length];
+    fill(next);
+    dialog._opener = cards[next].btn;
+  };
+  $('[data-m-prev]', dialog).addEventListener('click', () => step(-1));
+  $('[data-m-next]', dialog).addEventListener('click', () => step(1));
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+  apply();
 }
 
 /* ------------------------------------------------------------------ */
@@ -419,6 +471,14 @@ function initGallery() {
   items.forEach((it, i) => it.addEventListener('click', () => { show(i); openDialog(dialog, it); }));
   $('[data-lb-prev]', dialog).addEventListener('click', () => show(index - 1));
   $('[data-lb-next]', dialog).addEventListener('click', () => show(index + 1));
+  let x0 = null;
+  dialog.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  dialog.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 48) show(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   dialog.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
@@ -472,18 +532,21 @@ function initParallax() {
 /* ------------------------------------------------------------------ */
 function initProtection() {
   const notice = '© Fuerza Revolucionaria Cubana — contenu protégé.';
+  const typing = (e) => e.target instanceof HTMLInputElement;
   const block = (e) => {
+    if (typing(e)) return;
     e.preventDefault();
     if (e.clipboardData) e.clipboardData.setData('text/plain', notice);
   };
   document.addEventListener('copy', block);
   document.addEventListener('cut', block);
-  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('contextmenu', (e) => { if (!typing(e)) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => e.preventDefault());
-  document.addEventListener('selectstart', (e) => e.preventDefault());
+  document.addEventListener('selectstart', (e) => { if (!typing(e)) e.preventDefault(); });
   document.addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
     const mod = e.ctrlKey || e.metaKey;
+    if (typing(e) && ['a', 'c', 'x'].includes(k) && !e.shiftKey) return;
     if ((mod && ['a', 'c', 'x', 's', 'u', 'p'].includes(k))
       || (mod && e.shiftKey && ['i', 'j', 'c'].includes(k))
       || e.key === 'F12') {
@@ -495,6 +558,7 @@ function initProtection() {
 /* ------------------------------------------------------------------ */
 function boot() {
   initProtection();
+  initRoster();
   initReveal();
   initHeader();
   initMenu();

@@ -9,8 +9,6 @@
 export const CONFIG = Object.freeze({
   // Date de réponse du staff (AAAA-MM-JJ), utilisée pour le compte à rebours.
   responseDate: '2026-12-27',
-  // Nombre d'emplacements membres affichés.
-  memberSlots: 24,
 });
 
 // Branches de l'organisation (utilisées par les filtres de la section Membres).
@@ -22,23 +20,20 @@ export const BRANCHES = Object.freeze({
 });
 
 /*
- * MEMBRES
- * gameId : ID en jeu ('' si pas encore attribué) 
- * name   : pseudo du personnage
- * rank   : rang (ex. Capitán, Teniente, Soldado, Novato…)
- * role   : poste précis (ex. Ministro del Interior, Comandante de la Guardia…)
- * branch : 'direccion' | 'gobierno' | 'guardia' | 'operaciones' (ou '' si non attribué)
- * bio    : courte présentation du personnage
- * Laissez name vide pour un emplacement libre.
+ * MEMBRES — le total, les rangs et l'organigramme du site se calculent à partir de cette liste.
+ * name   : pseudo Discord (ne jamais mettre l'ID Discord ici : le site est public)
+ * gameId : ID en jeu ('' si pas encore connu)
+ * rank   : 'El Jefe' | 'El Segundo' | 'Capitán' | 'Teniente' | 'Soldado' | 'Novato'
+ * rp     : prénom et nom RP ('' si pas encore connu)
+ * branch : 'direccion' | 'gobierno' | 'guardia' | 'operaciones' ('' si aucune)
+ * bio    : phrase de présentation ('' si pas encore reçue)
  */
-const empty = () => ({ name: '', rank: '', role: '', branch: '', bio: '' });
-
 export const MEMBERS = Object.freeze([
   {
     name: 'Efran',
     gameId: '99966',
     rank: 'El Jefe',
-    role: 'Amadeo Alvarez',
+    rp: 'Amadeo Alvarez',
     branch: 'direccion',
     bio: 'Fondateur et chef de la Fuerza. A déjà dirigé deux projets Cayo Perico aux côtés de Zirelia, ainsi que le groupe des Grinners. Porte la vision, le recrutement et la diplomatie du groupe.',
   },
@@ -46,32 +41,32 @@ export const MEMBERS = Object.freeze([
     name: 'Smoke',
     gameId: '65516',
     rank: 'El Segundo',
-    role: 'Salazar Rodriguez',
+    rp: 'Salazar Rodriguez',
     branch: 'direccion',
     bio: 'Déjà Segundo d’Efran sur le dernier projet Cayo Perico. Bras droit du Jefe : organisation interne, encadrement des membres, relais sur le terrain.',
   },
-  { name: 'hkvxf', gameId: '52596', rank: 'Capitán', role: 'Nom RP à compléter', branch: 'gobierno', bio: '' },
-  { name: 'Tazz07', gameId: '315236', rank: 'Capitán', role: 'Miguel', branch: 'guardia', bio: '' },
-  { name: 'lenny0907', gameId: '10488', rank: 'Capitán', role: 'Nom RP à compléter', branch: 'operaciones', bio: '' },
-  { name: 'clubbaba', gameId: '312088', rank: 'Teniente', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'Maxence2512', gameId: '263928', rank: 'Teniente', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'sakzow', gameId: '68199', rank: 'Teniente', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'myvcz', gameId: '205663', rank: 'Soldado', role: 'Mejan Azmaja', branch: '', bio: '' },
-  { name: 'adshoot62x', gameId: '247188', rank: 'Soldado', role: 'Julián Ramírez', branch: '', bio: '' },
-  { name: '.xhubi.', gameId: '144429', rank: 'Soldado', role: 'Noa Alvarez', branch: '', bio: '' },
-  { name: 'Alessio.io_79', gameId: '232375', rank: 'Soldado', role: 'Raúl Suárez', branch: '', bio: '' },
-  { name: 'sosolafaille', gameId: '318769', rank: 'Soldado', role: 'Xiomaja Azmaja', branch: '', bio: '' },
-  { name: 'Zarkyoomgl', gameId: '67117', rank: 'Soldado', role: 'Salvador Rodriguez', branch: '', bio: '' },
-  { name: 'Skullyv5', gameId: '183786', rank: 'Soldado', role: 'Skully Alejandro Valdés Cardenas', branch: '', bio: '' },
-  { name: 'RmZ_Z', gameId: '203223', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'Kiyatsune', gameId: '216001', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'djena_nord_gt', gameId: '187663', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'tao.torres', gameId: '', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'nioxxx0572', gameId: '296891', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'gabzerr22', gameId: '296742', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'cheriedarlingg', gameId: '259621', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'viriah', gameId: '163161', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
-  { name: 'msant4naa', gameId: '109697', rank: 'Soldado', role: 'Nom RP à compléter', branch: '', bio: '' },
+  { name: 'hkvxf', gameId: '52596', rank: 'Capitán', rp: '', branch: 'gobierno', bio: '' },
+  { name: 'Tazz07', gameId: '315236', rank: 'Capitán', rp: 'Miguel', branch: 'guardia', bio: '' },
+  { name: 'lenny0907', gameId: '10488', rank: 'Capitán', rp: '', branch: 'operaciones', bio: '' },
+  { name: 'clubbaba', gameId: '312088', rank: 'Teniente', rp: '', branch: '', bio: '' },
+  { name: 'Maxence2512', gameId: '263928', rank: 'Teniente', rp: '', branch: '', bio: '' },
+  { name: 'sakzow', gameId: '68199', rank: 'Teniente', rp: '', branch: '', bio: '' },
+  { name: 'myvcz', gameId: '205663', rank: 'Soldado', rp: 'Mejan Azmaja', branch: '', bio: '' },
+  { name: 'adshoot62x', gameId: '247188', rank: 'Soldado', rp: 'Julián Ramírez', branch: '', bio: '' },
+  { name: '.xhubi.', gameId: '144429', rank: 'Soldado', rp: 'Noa Alvarez', branch: '', bio: '' },
+  { name: 'Alessio.io_79', gameId: '232375', rank: 'Soldado', rp: 'Raúl Suárez', branch: '', bio: '' },
+  { name: 'sosolafaille', gameId: '318769', rank: 'Soldado', rp: 'Xiomaja Azmaja', branch: '', bio: '' },
+  { name: 'Zarkyoomgl', gameId: '67117', rank: 'Soldado', rp: 'Salvador Rodriguez', branch: '', bio: '' },
+  { name: 'Skullyv5', gameId: '183786', rank: 'Soldado', rp: 'Skully Alejandro Valdés Cardenas', branch: '', bio: '' },
+  { name: 'RmZ_Z', gameId: '203223', rank: 'Soldado', rp: '', branch: '', bio: '' },
+  { name: 'Kiyatsune', gameId: '216001', rank: 'Soldado', rp: '', branch: '', bio: '' },
+  { name: 'djena_nord_gt', gameId: '187663', rank: 'Soldado', rp: '', branch: '', bio: '' },
+  { name: 'tao.torres', gameId: '', rank: 'Soldado', rp: '', branch: '', bio: '' },
+  { name: 'nioxxx0572', gameId: '296891', rank: 'Soldado', rp: '', branch: '', bio: '' },
+  { name: 'gabzerr22', gameId: '296742', rank: 'Soldado', rp: '', branch: '', bio: '' },
+  { name: 'cheriedarlingg', gameId: '259621', rank: 'Soldado', rp: '', branch: '', bio: '' },
+  { name: 'viriah', gameId: '163161', rank: 'Soldado', rp: '', branch: '', bio: '' },
+  { name: 'msant4naa', gameId: '109697', rank: 'Soldado', rp: '', branch: '', bio: '' },
 ].map(Object.freeze));
 
 // Catégories de véhicules (onglets de la section Véhicules).

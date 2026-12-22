@@ -1,2 +1,6 @@
+# Aperçu du lien autorisé dans Discord, indexation refusée partout ailleurs.
+User-agent: Discordbot
+Allow: /
+
 User-agent: *
 Disallow: /
